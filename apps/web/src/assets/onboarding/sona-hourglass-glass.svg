@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Sona Hourglass, glass finish</title>
+  <defs>
+    <linearGradient id="ribbon" x1="7" y1="20" x2="124" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38755C"/>
+      <stop offset=".42" stop-color="#153F36"/>
+      <stop offset=".65" stop-color="#0E322B"/>
+      <stop offset="1" stop-color="#D77B61"/>
+    </linearGradient>
+    <linearGradient id="upper" x1="44" y1="21" x2="81" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#215B47"/>
+      <stop offset=".55" stop-color="#83AE87"/>
+      <stop offset="1" stop-color="#F8F5EB"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="25" y1="90" x2="87" y2="103" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#407F6D"/>
+      <stop offset=".48" stop-color="#9CC3A7"/>
+      <stop offset=".8" stop-color="#F8F5EB"/>
+      <stop offset="1" stop-color="#F7BC98"/>
+    </linearGradient>
+    <linearGradient id="base" x1="24" y1="108" x2="101" y2="95" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#397663"/>
+      <stop offset=".48" stop-color="#DA9C75"/>
+      <stop offset="1" stop-color="#F49D78"/>
+    </linearGradient>
+    <clipPath id="mark">
+      <path d="M43 15h43c14 0 21 8 19 19-2 13-17 23-32 30 16 8 32 19 34 33 2 11-6 16-19 16H40c-14 0-22-7-19-19 3-12 17-23 33-30C37 56 22 45 21 32c-1-11 8-17 22-17Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#mark)">
+    <path fill="url(#ribbon)" d="M18 13h92v102H18z"/>
+    <path fill="url(#upper)" d="M64 15h22c14 0 21 8 19 19-2 13-16 22-32 30-3-2-6-3-10-5-14-7-26-16-26-27 0-10 10-17 27-17Z"/>
+    <path fill="url(#lower)" d="M54 64c11 5 24 12 31 22 7 9 8 18 4 27H40c-14 0-22-7-19-19 3-12 17-23 33-30Z"/>
+    <path fill="url(#base)" d="M85 86c7 9 8 18 4 27H40c-10 0-17-4-19-10 25 2 47-4 64-17Z"/>
+  </g>
+</svg>

@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
-import welcomeArt from '../assets/onboarding/welcome-art.svg';
+import welcomeArt from '../assets/onboarding/sona-hourglass-glass.svg';
 import './mobile-welcome.css';
 
 export function MobileWelcome() {

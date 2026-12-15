@@ -22,16 +22,25 @@
 }
 
 .sona-intake__progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 132px;
+  margin-inline: auto;
+}
+
+.sona-intake__progress-track,
+.sona-intake__progress-track i {
+  display: block;
   height: 5px;
-  background: white;
   border-radius: 999px;
+}
+.sona-intake__progress-track {
+  background: white;
   overflow: hidden;
 }
-.sona-intake__progress span {
-  display: block;
-  height: 100%;
+.sona-intake__progress-track i {
   background: var(--intake-green);
-  border-radius: inherit;
 }
 .sona-intake__toolbar {
   margin: 16px 0 24px;
@@ -350,16 +359,34 @@
     padding-inline-start: 14px;
   }
 }
-.sona-intake__progress--topics {
-  display: flex;
-  justify-content: center;
-  background: transparent;
-  overflow: visible;
-}
 
 @media (max-width: 767px) {
+  html:has(.sona-intake),
+  body:has(.sona-intake) {
+    background: var(--cream);
+  }
+
+  body:has(.sona-intake),
+  .sona-intake,
+  .sona-intake__screen {
+    min-height: 100dvh;
+  }
+
   .sona-intake__screen {
     padding-top: 44px;
+    padding-bottom: 0;
+  }
+  .sona-intake__footer {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    margin: 16px -16px 0;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom, 0px));
+    background: var(--cream);
+    box-shadow: 0 -8px 20px rgba(21, 63, 54, 0.07);
+  }
+  .sona-intake__content :is(button, input, select, textarea) {
+    scroll-margin-block-end: 9rem;
   }
   .sona-intake__screen[data-step='age'] {
     padding-top: 68px;
