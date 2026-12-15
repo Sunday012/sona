@@ -361,6 +361,17 @@
 }
 
 @media (max-width: 767px) {
+  html:has(.sona-intake),
+  body:has(.sona-intake) {
+    background: var(--cream);
+  }
+
+  body:has(.sona-intake),
+  .sona-intake,
+  .sona-intake__screen {
+    min-height: 100dvh;
+  }
+
   .sona-intake__screen {
     padding-top: 44px;
     padding-bottom: 0;
