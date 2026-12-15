@@ -51,7 +51,12 @@ export interface AuthUser {
   countryCode: string;
   timezone: string;
   createdAt: string;
-  patient?: { onboardingStage: string; onboardingCompletedAt: string | null; displayName: string | null } | null;
+  patient?: {
+    onboardingStage: string;
+    onboardingCompletedAt: string | null;
+    displayName: string | null;
+    firstName?: string | null;
+  } | null;
 }
 
 export interface PatientProfile {

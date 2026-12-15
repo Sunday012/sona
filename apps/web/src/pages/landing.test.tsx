@@ -15,6 +15,7 @@ describe('Sona onboarding entry points', () => {
     const routeTree = root.addChildren([
       createRoute({ getParentRoute: () => root, path: '/', component: LandingPage }),
       createRoute({ getParentRoute: () => root, path: '/onboarding' }),
+      createRoute({ getParentRoute: () => root, path: '/app' }),
       createRoute({ getParentRoute: () => root, path: '/sign-in' }),
       createRoute({ getParentRoute: () => root, path: '/create-account' }),
     ]);

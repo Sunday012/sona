@@ -4,8 +4,10 @@ import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import welcomeArt from '../assets/onboarding/sona-hourglass-glass.svg';
 import './mobile-welcome.css';
+import { useSession } from '../lib/session';
 
 export function MobileWelcome() {
+  const session = useSession();
   return (
     <main className="sona-mobile-welcome" aria-labelledby="sona-mobile-welcome-title">
       <div className="sona-mobile-welcome__brand">
@@ -14,12 +16,14 @@ export function MobileWelcome() {
       </div>
       <div className="sona-mobile-welcome__reveal">
         <div className="sona-mobile-welcome__actions">
-          <Link to="/onboarding" className="button sona-mobile-welcome__start">
+          <Link to={session ? '/app' : '/onboarding'} className="button sona-mobile-welcome__start">
             Get Started
           </Link>
-          <Link to="/sign-in" className="sona-mobile-welcome__sign-in">
-            Sign in
-          </Link>
+          {!session && (
+            <Link to="/sign-in" className="sona-mobile-welcome__sign-in">
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
     </main>

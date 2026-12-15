@@ -1,25 +1,30 @@
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
-import { useEffect, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { getSession, setSession, useSession } from '../lib/session';
 import { Icon } from './icons';
 import accountBack from '../assets/onboarding/back.svg';
 import './account-layout.css';
+import '@fontsource-variable/outfit';
+import './patient-layout.css';
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, showMark = true }: { light?: boolean; showMark?: boolean }) {
   return (
     <Link to="/" className={`logo ${light ? 'logo-light' : ''}`} aria-label="Sona home">
-      <span className="logo-symbol">
-        <span />
-        <span />
-        <span />
-      </span>
+      {showMark && (
+        <span className="logo-symbol" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+      )}
       <span>Sona</span>
     </Link>
   );
 }
 
 export function PublicHeader() {
+  const session = useSession();
   return (
     <header className="public-header">
       <Logo />
@@ -29,10 +34,12 @@ export function PublicHeader() {
         <a href="#safety">Safety</a>
       </nav>
       <div className="header-actions">
-        <Link to="/sign-in" className="text-link">
-          Sign in
-        </Link>
-        <Link to="/onboarding" className="button button-small">
+        {!session && (
+          <Link to="/sign-in" className="text-link">
+            Sign in
+          </Link>
+        )}
+        <Link to={session ? '/app' : '/onboarding'} className="button button-small">
           Get started
         </Link>
       </div>
@@ -111,6 +118,24 @@ const nav = [
   { to: '/app/support', label: 'Find support', icon: 'heart' as const },
 ];
 
+function PatientNav({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <nav aria-label="Patient navigation">
+      {nav.map((item) => (
+        <Link
+          key={item.to}
+          to={item.to}
+          activeOptions={{ exact: item.to === '/app' }}
+          activeProps={{ className: 'active' }}
+          onClick={onNavigate}
+        >
+          <Icon name={item.icon} aria-hidden="true" /> {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
@@ -148,7 +173,27 @@ export function AppLayout({
   dashboard = false,
 }: PropsWithChildren<{ title: string; subtitle?: string; actions?: ReactNode; dashboard?: boolean }>) {
   const navigate = useNavigate();
+  const drawerId = useId();
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   useSession();
+  function closeMenu() {
+    drawer.current?.close();
+  }
+  function openMenu() {
+    if (drawer.current && !drawer.current.open) {
+      drawer.current.showModal();
+      setMenuOpen(true);
+    }
+  }
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 721px)');
+    const handleWidth = () => {
+      if (desktop.matches) drawer.current?.close();
+    };
+    desktop.addEventListener('change', handleWidth);
+    return () => desktop.removeEventListener('change', handleWidth);
+  }, []);
   async function signOut() {
     const refreshToken = getSession()?.refreshToken;
     if (refreshToken) await api.logout(refreshToken).catch(() => undefined);
@@ -156,21 +201,12 @@ export function AppLayout({
     await navigate({ to: '/' });
   }
   return (
-    <div className={dashboard ? 'app-frame sona-dashboard' : 'app-frame'}>
+    <div
+      className={dashboard ? 'app-frame sona-patient-frame sona-dashboard' : 'app-frame sona-patient-frame'}
+    >
       <aside className="sidebar">
-        <Logo light />
-        <nav aria-label="Patient navigation">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: item.to === '/app' }}
-              activeProps={{ className: 'active' }}
-            >
-              <Icon name={item.icon} /> {item.label}
-            </Link>
-          ))}
-        </nav>
+        <Logo light showMark={false} />
+        <PatientNav />
         <div className="sidebar-trust">
           <Icon name="lock" />
           <div>
@@ -182,11 +218,56 @@ export function AppLayout({
           Sign out
         </button>
       </aside>
+      <dialog
+        id={drawerId}
+        ref={drawer}
+        className="sona-patient-drawer"
+        aria-labelledby={`${drawerId}-heading`}
+        onClose={() => setMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+      >
+        <div className="sona-patient-drawer__panel">
+          <header className="sona-patient-drawer__header">
+            <h2 id={`${drawerId}-heading`}>Menu</h2>
+            <button
+              className="sona-patient-drawer__close"
+              type="button"
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+              </svg>
+            </button>
+          </header>
+          <PatientNav onNavigate={closeMenu} />
+          <button
+            className="sona-patient-drawer__signout"
+            type="button"
+            onClick={() => {
+              closeMenu();
+              void signOut();
+            }}
+          >
+            Sign out
+          </button>
+        </div>
+      </dialog>
       <div className="app-main">
         <header className="app-topbar">
-          <Logo />
+          <Logo showMark={false} />
           <InstallButton />
-          <button className="icon-button mobile-menu" type="button" aria-label="Open menu">
+          <button
+            className="icon-button mobile-menu"
+            type="button"
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            aria-controls={drawerId}
+            onClick={openMenu}
+          >
             <Icon name="menu" />
           </button>
           <div className="avatar" aria-hidden="true">
