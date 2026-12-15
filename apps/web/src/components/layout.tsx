@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { getSession, setSession, useSession } from '../lib/session';
 import { Icon } from './icons';
 import accountBack from '../assets/onboarding/back.svg';
+import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import './account-layout.css';
 import '@fontsource-variable/outfit';
 import './patient-layout.css';
@@ -27,11 +28,15 @@ export function PublicHeader() {
   const session = useSession();
   return (
     <header className="public-header">
-      <Logo />
+      <Link to="/" className="logo public-header__brand" aria-label="Sona home">
+        <img src={sonaHourglass} alt="" width={36} height={36} />
+        <span>Sona</span>
+      </Link>
       <nav aria-label="Main navigation">
         <a href="#how-it-works">How it works</a>
         <a href="#why-sona">Why Sona</a>
         <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div className="header-actions">
         {!session && (

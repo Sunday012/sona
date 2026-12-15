@@ -1,213 +1,261 @@
 import { Link } from '@tanstack/react-router';
+import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import { Icon } from '../components/icons';
-import { Logo, PublicHeader } from '../components/layout';
+import { PublicHeader } from '../components/layout';
+import { useSession } from '../lib/session';
 import { MobileWelcome } from './mobile-welcome';
+import './landing.css';
+
+const formats = [
+  {
+    icon: 'chat',
+    title: 'Chat',
+    description: 'Write things down if that feels easier than saying them out loud.',
+  },
+  {
+    icon: 'audio',
+    title: 'Audio',
+    description: 'Talk through what’s on your mind without turning on a camera.',
+  },
+  {
+    icon: 'video',
+    title: 'Video',
+    description: 'Meet face to face from a space where you feel comfortable.',
+  },
+] as const;
+
+const steps = [
+  {
+    title: 'Tell us what’s on your mind',
+    text: 'Start with a few questions about the kind of support you’re looking for.',
+    image: '/images/sona-student-support.png',
+    icon: null,
+  },
+  {
+    title: 'Choose how to connect',
+    text: 'Tell us whether you’d feel more comfortable with chat, audio, or video.',
+    image: null,
+    icon: 'message',
+  },
+  {
+    title: 'Find the right support',
+    text: 'Take the next step toward connecting with a licensed therapist.',
+    image: '/images/sona-private-session.png',
+    icon: null,
+  },
+] as const;
+
+const questions = [
+  [
+    'What happens when I get started?',
+    'You’ll answer a few questions about what brought you to Sona and the kind of support you’re looking for. You don’t need to have all the answers to begin.',
+  ],
+  [
+    'Do I have to turn on my camera?',
+    'No. You can indicate whether you prefer chat, audio, or video during onboarding.',
+  ],
+  [
+    'Do I have to share my whole story?',
+    'No. You can share only what feels comfortable. The “Your Story” question is optional.',
+  ],
+  [
+    'Can I use Sona in an emergency?',
+    'No. Sona is not an emergency service. If you or someone else is in immediate danger, contact your local emergency services.',
+  ],
+] as const;
 
 function DesktopLanding() {
+  const start = useSession() ? '/app' : '/onboarding';
   return (
-    <div className="marketing-page sona-desktop-landing">
+    <div className="sona-desktop-landing sona-home">
       <PublicHeader />
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">Mental wellness, made human</p>
-            <h1>
+      <main id="sona-home-main">
+        <section className="sona-home__hero sona-home__wrap" aria-labelledby="sona-home-title">
+          <div className="sona-home__hero-copy">
+            <p className="sona-home__eyebrow">
+              <span /> Mental wellness, made human
+            </p>
+            <h1 id="sona-home-title">
               Feel better, sooner with someone who <em>listens.</em>
             </h1>
-            <p className="hero-lede">
-              Connect privately with a licensed therapist—through chat, audio, or video—when life feels like
-              too much.
+            <p className="sona-home__lede">
+              Connect with a licensed therapist through chat, audio, or video, from a place where you feel
+              comfortable.
             </p>
-            <div className="hero-actions">
-              <Link to="/onboarding" className="button">
-                Find support <Icon name="arrow" />
+            <div className="sona-home__actions">
+              <Link to={start} className="button">
+                Find support <Icon name="arrow" aria-hidden="true" />
               </Link>
-              <a href="#how-it-works" className="button button-ghost">
+              <a href="#how-it-works" className="button sona-home__secondary">
                 See how it works
               </a>
             </div>
-            <div className="trust-row">
-              <span>
-                <Icon name="shield" /> Licensed professionals
-              </span>
-              <span>
-                <Icon name="lock" /> Private & secure
-              </span>
-              <span>
-                <Icon name="clock" /> Support when you need it
-              </span>
-            </div>
           </div>
-          <div
-            className="hero-art"
-            role="img"
-            aria-label="A woman relaxing with a warm drink in a sunlit room"
-          >
-            <img src="/images/sona-hero-v2.png" alt="" aria-hidden="true" />
-            <div className="hero-photo-shade" />
-            <div className="availability-card">
-              <span className="availability-icon">
-                <Icon name="message" />
+          <figure className="sona-home__portrait">
+            <img
+              src="/images/sona-hero-v2.png"
+              alt="A woman relaxing with a warm drink in a sunlit room"
+              fetchPriority="high"
+            />
+            <figcaption>
+              <span>
+                <Icon name="heart" aria-hidden="true" />
               </span>
               <div>
-                <small>Therapists available now</small>
-                <strong>Talk when you’re ready</strong>
+                Support on your terms<small>Chat, audio, or video</small>
               </div>
-              <span className="live-dot" />
+            </figcaption>
+          </figure>
+          <ul className="sona-home__trust">
+            <li>
+              <Icon name="shield" aria-hidden="true" /> Licensed professionals
+            </li>
+            <li>
+              <Icon name="lock" aria-hidden="true" /> Private online support
+            </li>
+            <li>
+              <Icon name="chat" aria-hidden="true" /> Your choice of format
+            </li>
+          </ul>
+        </section>
+
+        <section
+          className="sona-home__section sona-home__formats"
+          id="why-sona"
+          aria-labelledby="sona-formats-title"
+        >
+          <div className="sona-home__wrap">
+            <div className="sona-home__section-head">
+              <div>
+                <p className="sona-home__eyebrow">Support on your terms</p>
+                <h2 id="sona-formats-title">Find your way to talk.</h2>
+              </div>
+              <p>Not everyone opens up the same way. Start with what feels right for you.</p>
             </div>
-            <div className="hero-note">
-              <Icon name="shield" />
-              <span>
-                Private, human support
-                <br />
-                <strong>on your terms</strong>
-              </span>
+            <div className="sona-home__format-grid">
+              {formats.map(({ icon, title, description }, index) => (
+                <article className="sona-home__format" key={title}>
+                  <div className="sona-home__format-top">
+                    <Icon name={icon} aria-hidden="true" />
+                    <span aria-hidden="true">0{index + 1}</span>
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="reassurance-strip">
-          <p>Whatever you’re carrying, you don’t have to carry it alone.</p>
-        </section>
-
-        <section className="section support-gallery" id="why-sona">
-          <div className="section-heading">
-            <p className="eyebrow">Support for real life</p>
-            <h2>Whatever you’re facing, start where you are.</h2>
-            <p>Choose immediate support or take a quieter first step. There’s no perfect way to begin.</p>
-          </div>
-          <div className="story-grid">
-            <article className="story-card story-card-wide">
-              <div className="story-copy">
-                <span>For the moments that feel heavy</span>
-                <h3>Talk to someone today</h3>
-                <p>Share what’s going on and connect with an available licensed therapist.</p>
-                <Link to="/create-account">
-                  Find immediate support <Icon name="arrow" />
+        <section
+          className="sona-home__section sona-home__wrap"
+          id="how-it-works"
+          aria-labelledby="sona-steps-title"
+        >
+          <div className="sona-home__journey">
+            <div className="sona-home__journey-intro">
+              <div>
+                <p className="sona-home__eyebrow">How it works</p>
+                <h2 id="sona-steps-title">Support in three gentle steps.</h2>
+              </div>
+              <div>
+                <p>One question at a time. Share only what feels comfortable.</p>
+                <Link to={start} className="button">
+                  Start your journey <Icon name="arrow" aria-hidden="true" />
                 </Link>
               </div>
-              <img
-                src="/images/sona-student-support.png"
-                alt="A student taking a restorative walk outdoors"
-                loading="lazy"
-              />
-            </article>
-            <article className="story-card">
-              <div className="story-copy">
-                <span>From your own space</span>
-                <h3>Private online sessions</h3>
-                <p>Get thoughtful support without a commute or crowded waiting room.</p>
-              </div>
-              <img
-                src="/images/sona-private-session.png"
-                alt="A person having a private online support session at home"
-                loading="lazy"
-              />
-            </article>
-            <article className="story-card connection-card">
-              <div className="story-copy">
-                <span>Choose what feels comfortable</span>
-                <h3>Chat, audio, or video</h3>
-                <p>You decide how to connect. You can change your preference at any time.</p>
-              </div>
-              <div className="connection-options">
-                <span>
-                  <Icon name="chat" /> Chat
-                </span>
-                <span>
-                  <Icon name="audio" /> Audio
-                </span>
-                <span>
-                  <Icon name="video" /> Video
-                </span>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="section how-section" id="how-it-works">
-          <div className="how-copy">
-            <p className="eyebrow">Simple by design</p>
-            <h2>Support in three gentle steps.</h2>
-            <p>We’ve made getting help feel less clinical and more human.</p>
-            <Link to="/onboarding" className="button button-light">
-              Start your journey <Icon name="arrow" />
-            </Link>
-          </div>
-          <ol className="steps">
-            <li>
-              <span>01</span>
-              <div>
-                <h3>Tell us what’s going on</h3>
-                <p>
-                  Share only what feels comfortable. A few thoughtful questions help us understand your needs.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <h3>Choose how to connect</h3>
-                <p>Chat, audio, or video—you’re always in control of the conversation.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <h3>Meet your therapist</h3>
-                <p>Connect with a licensed professional in a private, supportive space.</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section className="section safety-section" id="safety">
-          <div className="safety-card">
-            <span className="icon-tile">
-              <Icon name="shield" />
-            </span>
-            <div>
-              <p className="eyebrow">Your privacy matters</p>
-              <h2>A safe space should feel safe.</h2>
-              <p>
-                Your identity is protected in sessions, your information is encrypted, and your conversations
-                are never used for advertising.
-              </p>
             </div>
-            <ul>
-              <li>
-                <Icon name="check" /> Pseudonymous by default
-              </li>
-              <li>
-                <Icon name="check" /> Licensed therapists only
-              </li>
-              <li>
-                <Icon name="check" /> You control what you share
-              </li>
-            </ul>
+            <ol className="sona-home__step-grid">
+              {steps.map(({ title, text, image, icon }, index) => (
+                <li className="sona-home__step" key={title}>
+                  <div className="sona-home__step-art" aria-hidden="true">
+                    {image ? (
+                      <img src={image} loading="lazy" decoding="async" alt="" />
+                    ) : (
+                      icon && <Icon name={icon} />
+                    )}
+                    <span>0{index + 1}</span>
+                  </div>
+                  <div className="sona-home__step-copy">
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className="closing-cta">
+        <section
+          className="sona-home__wrap sona-home__privacy"
+          id="safety"
+          aria-labelledby="sona-privacy-title"
+        >
           <div>
-            <Icon name="heart" />
+            <p className="sona-home__eyebrow">
+              <Icon name="shield" aria-hidden="true" /> Privacy &amp; safety
+            </p>
+            <h2 id="sona-privacy-title">Share at your own pace.</h2>
+            <p>You’re in control of what you share when you’re getting started.</p>
+          </div>
+          <ul>
+            <li>
+              <Icon name="check" aria-hidden="true" /> Tell us only what you’re comfortable sharing
+            </li>
+            <li>
+              <Icon name="check" aria-hidden="true" /> Skip the optional story question
+            </li>
+            <li>
+              <Icon name="check" aria-hidden="true" /> Choose how you’d like to connect
+            </li>
+          </ul>
+        </section>
+
+        <section
+          className="sona-home__section sona-home__wrap sona-home__faq"
+          id="faq"
+          aria-labelledby="sona-faq-title"
+        >
+          <div>
+            <p className="sona-home__eyebrow">Before you begin</p>
+            <h2 id="sona-faq-title">Questions you might have.</h2>
+          </div>
+          <div className="sona-home__questions">
+            {questions.map(([question, answer]) => (
+              <details key={question}>
+                <summary>
+                  {question}
+                  <span aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="sona-home__closing">
+          <div className="sona-home__wrap">
+            <img src={sonaHourglass} width={64} height={64} alt="" />
             <h2>You don’t have to figure it all out today.</h2>
-            <p>Just take the first small step. We’ll meet you there.</p>
-            <Link to="/onboarding" className="button button-light">
-              Find support now <Icon name="arrow" />
+            <p>Start wherever you are.</p>
+            <Link to={start} className="button sona-home__secondary">
+              Get started <Icon name="arrow" aria-hidden="true" />
             </Link>
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <Logo light />
-        <p>Sona offers mental wellness support and is not an emergency service.</p>
-        <div>
-          <a href="#safety">Privacy</a>
-          <a href="#safety">Safety</a>
-          <a href="mailto:hello@sona.care">Contact</a>
+      <footer className="sona-home__footer">
+        <div className="sona-home__wrap">
+          <Link to="/" aria-label="Sona home" className="sona-home__footer-brand">
+            <img src={sonaHourglass} width={32} height={32} alt="" /> Sona
+          </Link>
+          <p>Sona offers mental wellness support and is not an emergency service.</p>
+          <nav aria-label="Footer navigation">
+            <a href="#safety">Safety</a>
+            <a href="#faq">FAQ</a>
+            <a href="mailto:hello@sona.care">Contact</a>
+          </nav>
         </div>
-        <span>© 2026 Sona Health</span>
       </footer>
     </div>
   );

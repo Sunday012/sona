@@ -1,0 +1,474 @@
+/* Desktop marketing only. The existing mobile splash owns widths below 768px. */
+@media (min-width: 768px) {
+  .sona-home {
+    --home-green: #153f36;
+    --home-copy: #4b655c;
+    --home-cream: #f8f5eb;
+    --home-paper: #fbfaf6;
+    --home-rule: #dce5db;
+    --home-heading: 'Bricolage Grotesque Variable', sans-serif;
+    background: var(--home-paper);
+    color: var(--home-green);
+    font-family: 'Outfit Variable', sans-serif;
+  }
+  .sona-home__wrap {
+    width: min(1380px, calc(100% - clamp(64px, 10vw, 176px)));
+    margin-inline: auto;
+  }
+  .sona-home .public-header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: clamp(12px, 2.2vw, 38px);
+    height: 80px;
+    padding-inline: max(clamp(32px, 5vw, 88px), calc((100vw - 1380px) / 2));
+    border-bottom: 1px solid var(--home-rule);
+    background: rgba(251, 250, 246, 0.98);
+  }
+  .sona-home .public-header nav {
+    display: flex;
+    gap: clamp(12px, 2.1vw, 34px);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .sona-home .public-header nav a,
+  .sona-home .public-header .text-link {
+    color: var(--home-copy);
+  }
+  .sona-home .public-header nav a:hover,
+  .sona-home .public-header .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .sona-home .header-actions {
+    justify-self: end;
+    gap: clamp(10px, 1.6vw, 24px);
+    white-space: nowrap;
+  }
+  .sona-home .button {
+    border-radius: 999px;
+    min-height: 50px;
+    padding-inline: 24px;
+  }
+  .sona-home .button.button-small {
+    min-height: 42px;
+    padding-inline: 20px;
+  }
+  .sona-home .sona-home__secondary {
+    color: var(--home-green);
+    background: #fff;
+    border: 1px solid #b4c8bd;
+  }
+  .sona-home .sona-home__secondary:hover {
+    background: #e8f0e8;
+  }
+  .sona-home a:focus-visible,
+  .sona-home summary:focus-visible {
+    outline: 3px solid #558974;
+    outline-offset: 4px;
+  }
+  .sona-home [id] {
+    scroll-margin-top: 100px;
+  }
+  .sona-home h1,
+  .sona-home h2,
+  .sona-home h3 {
+    margin: 0;
+    font-family: var(--home-heading);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .sona-home h1 {
+    font-size: clamp(48px, 5.4vw, 94px);
+    text-wrap: balance;
+    max-width: 13ch;
+  }
+  .sona-home h1 em {
+    color: #99503e;
+    font-style: normal;
+  }
+  .sona-home h2 {
+    font-size: clamp(38px, 4.1vw, 64px);
+    text-wrap: balance;
+  }
+  .sona-home h3 {
+    font-size: clamp(23px, 2.3vw, 34px);
+  }
+  .sona-home p {
+    color: var(--home-copy);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .sona-home .sona-home__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    color: #3d6658;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .sona-home__eyebrow > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #64937d;
+  }
+  .sona-home__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.97fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(28px, 4.5vw, 80px);
+    padding-block: clamp(32px, 5vw, 76px) 0;
+  }
+  .sona-home .sona-home__lede {
+    max-width: 35ch;
+    margin-top: 24px;
+    font-size: clamp(19px, 1.65vw, 25px);
+  }
+  .sona-home__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .sona-home__portrait {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    min-height: clamp(320px, 38vw, 430px);
+    aspect-ratio: 1.06;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 34px 34px 110px 34px;
+    background: #dfebe0;
+  }
+  .sona-home__portrait > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 57% 46%;
+  }
+  .sona-home__portrait figcaption {
+    position: absolute;
+    inset: auto auto 24px 24px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 20px 12px 12px;
+    border: 1px solid #fff;
+    border-radius: 16px;
+    background: rgba(251, 250, 246, 0.96);
+    box-shadow: 0 8px 24px #0e251b24;
+    font-weight: 650;
+  }
+  .sona-home__portrait figcaption > span {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #dce9dc;
+  }
+  .sona-home__portrait small {
+    display: block;
+    margin-top: 3px;
+    color: var(--home-copy);
+    font-weight: 400;
+  }
+  .sona-home__trust {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 14px;
+    margin: clamp(30px, 3.5vw, 60px) 0 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--home-rule);
+    list-style: none;
+  }
+  .sona-home__trust li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--home-copy);
+    font-weight: 550;
+  }
+  .sona-home__section {
+    padding-block: clamp(64px, 7vw, 112px);
+  }
+  .sona-home__formats {
+    background: #edf3e9;
+  }
+  .sona-home__section-head,
+  .sona-home__journey-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: end;
+    gap: 24px;
+  }
+  .sona-home__section-head > p,
+  .sona-home__journey-intro p:not(.sona-home__eyebrow) {
+    max-width: 32ch;
+    font-size: clamp(18px, 1.45vw, 23px);
+  }
+  .sona-home__format-grid,
+  .sona-home__step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.85vw, 28px);
+  }
+  .sona-home__format-grid {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
+  .sona-home__format {
+    min-height: 230px;
+    padding: clamp(20px, 2.7vw, 38px);
+    border: 1px solid #d7e2d7;
+    border-radius: 24px;
+    background: #faf9f3;
+  }
+  .sona-home__format:nth-child(2) {
+    background: var(--home-green);
+    color: #fff;
+    border-color: var(--home-green);
+  }
+  .sona-home__format:nth-child(2) p {
+    color: #dae9df;
+  }
+  .sona-home__format:nth-child(3) {
+    background: #f2eae1;
+    border-color: #e7dacb;
+  }
+  .sona-home__format-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .sona-home__format-top svg {
+    box-sizing: content-box;
+    width: 23px;
+    height: 23px;
+    padding: 12px;
+    background: #dce9dc;
+    border-radius: 14px;
+    color: var(--home-green);
+  }
+  .sona-home__format-top span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .sona-home__format p,
+  .sona-home__step p {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+  .sona-home__journey {
+    border: 1px solid var(--home-rule);
+    border-radius: 28px;
+    overflow: hidden;
+  }
+  .sona-home__journey-intro {
+    align-items: center;
+    padding: clamp(28px, 4vw, 64px);
+    background: linear-gradient(115deg, #e3ebdf, #f7f3e9);
+  }
+  .sona-home__journey-intro .button {
+    margin-top: 20px;
+  }
+  .sona-home__step-grid {
+    padding: 0;
+    margin: 0;
+    gap: 2px;
+    list-style: none;
+  }
+  .sona-home__step {
+    min-width: 0;
+    background: #f0f4ee;
+  }
+  .sona-home__step:nth-child(2) {
+    background: #edf1e7;
+  }
+  .sona-home__step:nth-child(3) {
+    background: #f3ece3;
+  }
+  .sona-home__step-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.9;
+    background: radial-gradient(ellipse at center, #e5f0e4, #b6cebf);
+  }
+  .sona-home__step-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .sona-home__step-art > svg {
+    width: 44%;
+    height: 44%;
+    stroke-width: 1.05;
+  }
+  .sona-home__step-art span {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #fffaf1;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .sona-home__step-copy {
+    padding: clamp(18px, 2.7vw, 38px);
+  }
+  .sona-home__step h3 {
+    font-size: clamp(21px, 1.95vw, 30px);
+  }
+  .sona-home__privacy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 28px;
+    padding: clamp(28px, 5vw, 72px);
+    border-radius: 28px;
+    background: var(--home-green);
+    color: #fff;
+  }
+  .sona-home__privacy .sona-home__eyebrow,
+  .sona-home__privacy p {
+    color: #d4e5d8;
+  }
+  .sona-home__privacy h2 {
+    margin-bottom: 14px;
+  }
+  .sona-home__privacy ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sona-home__privacy li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 13px;
+    border-bottom: 1px solid #ffffff30;
+  }
+  .sona-home__privacy svg {
+    flex: none;
+  }
+  .sona-home__faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(28px, 6vw, 110px);
+  }
+  .sona-home__questions details {
+    border-top: 1px solid #cbd9d0;
+  }
+  .sona-home__questions details:last-child {
+    border-bottom: 1px solid #cbd9d0;
+  }
+  .sona-home__questions summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 4px;
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(17px, 1.5vw, 23px);
+    font-weight: 550;
+  }
+  .sona-home__questions summary::-webkit-details-marker {
+    display: none;
+  }
+  .sona-home__questions summary > span {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e6eee7;
+    flex: none;
+  }
+  .sona-home__questions summary > span::before,
+  .sona-home__questions summary > span::after {
+    position: absolute;
+    content: '';
+    width: 12px;
+    height: 1px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: currentColor;
+  }
+  .sona-home__questions summary > span::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .sona-home__questions details[open] summary > span::after {
+    display: none;
+  }
+  .sona-home__questions p {
+    padding: 0 32px 22px 4px;
+    font-size: 17px;
+  }
+  .sona-home__closing {
+    padding-block: clamp(54px, 6vw, 94px);
+    background: #f1e7da;
+    text-align: center;
+  }
+  .sona-home__closing h2 {
+    max-width: 19ch;
+    margin: 12px auto;
+  }
+  .sona-home__closing p {
+    font-size: 20px;
+  }
+  .sona-home__closing .button {
+    margin-top: 24px;
+  }
+  .sona-home__footer {
+    background: #112f28;
+    color: #f6f5ee;
+  }
+  .sona-home__footer > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 24px;
+  }
+  .sona-home__footer a {
+    text-underline-offset: 4px;
+  }
+  .sona-home__footer p {
+    color: #d4e5d8;
+    font-size: 14px;
+  }
+  .sona-home__footer nav {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .sona-home__footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font: 650 24px/1 var(--home-heading);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sona-home) {
+    scroll-behavior: auto;
+  }
+}

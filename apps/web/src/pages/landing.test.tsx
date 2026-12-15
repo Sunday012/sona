@@ -33,9 +33,23 @@ describe('Sona onboarding entry points', () => {
       markup.indexOf('sona-mobile-welcome__reveal'),
     );
     expect(markup).toContain('Feel better, sooner with someone who');
+    const header = markup.match(/<header class="public-header">.*?<\/header>/)?.[0];
+    const desktopMark = header?.match(/aria-label="Sona home"[^>]*><img src="([^"]+)"/)?.[1];
+    const mobileMark = markup.match(/class="sona-mobile-welcome__art" src="([^"]+)"/)?.[1];
+    expect(desktopMark).toBeTruthy();
+    expect(desktopMark).toBe(mobileMark);
+    expect(header).not.toContain('logo-symbol');
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get Started<\/a>/);
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get started<\/a>/);
     expect(markup).toMatch(/<a[^>]+href="\/sign-in"[^>]*>Sign in<\/a>/);
+    expect(markup).toContain('Find your way to talk.');
+    expect(markup).toContain('Support in three gentle steps.');
+    expect(markup).toContain('Questions you might have.');
+    expect(markup.match(/<details>/g)).toHaveLength(4);
+    expect(markup).toMatch(/<a href="#faq">FAQ<\/a>/);
+    for (const section of ['why-sona', 'how-it-works', 'safety', 'faq']) {
+      expect(markup.match(new RegExp('id="' + section + '"', 'g'))).toHaveLength(1);
+    }
     expect(markup).not.toContain('I already have a Sona ID');
   });
 });
