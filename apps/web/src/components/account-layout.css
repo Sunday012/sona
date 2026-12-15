@@ -1,0 +1,221 @@
+.sona-account {
+  --sona-account-ink: #2a2f42;
+  --sona-account-green: #225449;
+  --sona-account-heading: 'Bricolage Grotesque Variable', sans-serif;
+  --sona-account-form: 'Plus Jakarta Sans Variable', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--cream);
+  color: var(--sona-account-ink);
+  font:
+    400 16px/1.35 'Hanken Grotesk Variable',
+    sans-serif;
+}
+
+.sona-account__layout {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.sona-account__aside {
+  display: none;
+}
+
+.sona-account__panel {
+  min-height: 100dvh;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  padding: max(24px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px));
+}
+
+.sona-account__toolbar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 24px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sona-account__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sona-account__intro {
+  margin-bottom: 24px;
+}
+
+.sona-account__intro h1 {
+  margin: 0;
+  font: 700 clamp(30px, 8.5vw, 34px)/1.18 var(--sona-account-heading);
+  font-variation-settings:
+    'opsz' 14,
+    'wdth' 100;
+  text-wrap: balance;
+}
+
+.sona-account__intro h1 em {
+  color: var(--sona-account-green);
+  font-style: normal;
+}
+
+.sona-account__intro p {
+  margin: 8px 0 0;
+}
+
+.sona-account .form-stack {
+  gap: 16px;
+}
+
+.sona-account .form-stack label {
+  min-width: 0;
+  gap: 6px;
+  color: var(--sona-account-ink);
+  font: 500 14px/1.4 var(--sona-account-form);
+}
+
+.sona-account .form-stack :is(input:not([type='checkbox']), select) {
+  min-width: 0;
+  max-width: 100%;
+  height: 52px;
+  padding-inline: 14px;
+  border: 1px solid #d4dce1;
+  border-radius: 12px;
+  color: var(--sona-account-ink);
+  background: #fff;
+  font: 500 16px/1.4 var(--sona-account-form);
+}
+
+.sona-account input::placeholder {
+  color: #626b81;
+}
+
+.sona-account .form-stack .check-label input {
+  accent-color: var(--sona-account-green);
+}
+
+.sona-account .form-stack .button.form-submit {
+  min-height: 56px;
+  border-radius: 999px;
+  border-color: var(--sona-account-green);
+  background: var(--sona-account-green);
+  color: white;
+  font: 700 14px/21px var(--sona-account-form);
+}
+
+.sona-account .form-stack .button-ghost.form-submit {
+  background: transparent;
+  color: var(--sona-account-green);
+}
+
+.sona-account .form-switch {
+  color: var(--sona-account-ink);
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.sona-account :is(.form-switch a, .inline-link) {
+  color: var(--sona-account-green);
+  text-underline-offset: 3px;
+}
+
+.sona-account :where(a, button, input, select):focus-visible {
+  outline: 2px solid var(--sona-account-green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  html:has(.sona-account),
+  body:has(.sona-account) {
+    background: var(--cream);
+  }
+  body:has(.sona-account) {
+    min-height: 100dvh;
+  }
+  .sona-account .two-column-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sona-account .two-column-form .form-submit {
+    position: sticky;
+    z-index: 1;
+    inset-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 0 0 8px var(--cream);
+  }
+  .sona-account .two-column-form :where(input, select, label) {
+    scroll-margin-block-end: 6rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sona-account {
+    padding: clamp(24px, 4vw, 64px);
+  }
+
+  .sona-account__layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    max-width: 1110px;
+    min-height: min(760px, 90dvh);
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: #fffdf6;
+    box-shadow: var(--shadow);
+  }
+
+  .sona-account__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: clamp(24px, 4vw, 56px);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .sona-account__brand {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    font: 700 30px/1 var(--sona-account-heading);
+    text-decoration: none;
+  }
+
+  .sona-account__brand:focus-visible {
+    outline-color: var(--cream);
+  }
+
+  .sona-account__aside-tag {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .sona-account__aside-title {
+    margin: 16px 0;
+    font: 700 clamp(32px, 4vw, 56px)/1.03 var(--sona-account-heading);
+  }
+
+  .sona-account__aside-copy {
+    color: var(--sage-light);
+  }
+
+  .sona-account__panel {
+    width: 100%;
+    min-height: 0;
+    padding: clamp(24px, 4vw, 56px);
+  }
+
+  .sona-account__intro h1 {
+    font-size: clamp(34px, 4vw, 42px);
+  }
+}

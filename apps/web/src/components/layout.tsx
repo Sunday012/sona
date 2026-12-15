@@ -1,8 +1,10 @@
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import { useEffect, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { getSession, setSession, useSession } from '../lib/session';
 import { Icon } from './icons';
+import accountBack from '../assets/onboarding/back.svg';
+import './account-layout.css';
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -38,35 +40,68 @@ export function PublicHeader() {
   );
 }
 
+const accountTitleAccent: Record<string, string> = {
+  'Sign in to your space': 'your space',
+  'Create your private account': 'private account',
+  'Verify your email': 'your email',
+  'Choose a new password': 'new password',
+};
+
 export function AuthLayout({
   eyebrow,
   title,
   description,
   children,
 }: PropsWithChildren<{ eyebrow: string; title: string; description: string }>) {
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const current = path.replace(/\/$/, '');
+  const accent = accountTitleAccent[title];
+  const back =
+    current === '/create-account'
+      ? { to: '/onboarding' as const, label: 'Back to onboarding' }
+      : current === '/verify-email'
+        ? { to: '/create-account' as const, label: 'Back to create account' }
+        : current === '/reset-password'
+          ? { to: '/sign-in' as const, label: 'Back to sign in' }
+          : { to: '/' as const, label: 'Back to Sona home' };
+
   return (
-    <main className="auth-page">
-      <section className="auth-story">
-        <Logo light />
-        <div className="auth-story-copy">
-          <span className="soft-pill">
-            <Icon name="shield" /> Private by design
-          </span>
-          <h1>A softer place to talk about the hard things.</h1>
-          <p>
-            Professional mental health support, when you need it, without judgment or unnecessary exposure.
-          </p>
-        </div>
-        <blockquote>“You don’t have to carry everything alone.”</blockquote>
-      </section>
-      <section className="auth-panel">
-        <div className="auth-card">
-          <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
-          <p className="form-intro">{description}</p>
+    <main className="sona-account" aria-labelledby="sona-account-title">
+      <div className="sona-account__layout">
+        <aside className="sona-account__aside">
+          <Link to="/" className="sona-account__brand" aria-label="Sona home">
+            <img src="/icons/sona.svg" width={36} height={36} alt="" />
+            sona
+          </Link>
+          <div>
+            <p className="sona-account__aside-tag">YOUR SONA SPACE</p>
+            <p className="sona-account__aside-title">A softer place to talk about the hard things.</p>
+            <p className="sona-account__aside-copy">Take it one step at a time.</p>
+          </div>
+        </aside>
+        <section className="sona-account__panel">
+          <div className="sona-account__toolbar">
+            <Link to={back.to} className="sona-account__back" aria-label={back.label}>
+              <img src={accountBack} alt="" />
+            </Link>
+            <span>{eyebrow}</span>
+          </div>
+          <header className="sona-account__intro">
+            <h1 id="sona-account-title">
+              {accent ? (
+                <>
+                  {title.slice(0, -accent.length)}
+                  <em>{accent}</em>
+                </>
+              ) : (
+                title
+              )}
+            </h1>
+            <p>{description}</p>
+          </header>
           {children}
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
