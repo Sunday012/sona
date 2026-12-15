@@ -26,6 +26,11 @@ describe('Sona onboarding entry points', () => {
 
     const markup = renderToString(<RouterProvider router={router} />);
     expect(markup).toContain('Someone to talk to.');
+    expect(markup).toMatch(/class="sona-mobile-welcome__brand"[^>]*>.*?<span>Sona<\/span>/);
+    expect(markup).toContain('width="96" height="96"');
+    expect(markup.indexOf('sona-mobile-welcome__brand')).toBeLessThan(
+      markup.indexOf('sona-mobile-welcome__reveal'),
+    );
     expect(markup).toContain('Feel better, sooner with someone who');
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get Started<\/a>/);
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get started<\/a>/);
