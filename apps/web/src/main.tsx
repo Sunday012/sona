@@ -14,7 +14,7 @@ import { CreateAccountPage, ResetPasswordPage, SignInPage, VerifyEmailPage } fro
 import { DashboardPage } from './pages/dashboard';
 import { LandingPage } from './pages/landing';
 import { SupportPage } from './pages/support';
-import { hasSession } from './lib/session';
+import { restoreBrowserSession } from './lib/session';
 import './styles.css';
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
@@ -30,10 +30,18 @@ const rootRoute = createRootRoute({
     </>
   ),
 });
-const requireSession = () => {
-  if (!hasSession()) throw redirect({ to: '/sign-in' });
+const requireSession = async () => {
+  if (!(await restoreBrowserSession())) throw redirect({ to: '/sign-in' });
 };
-const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: LandingPage });
+const tryRestoreSession = async () => {
+  await restoreBrowserSession();
+};
+const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  beforeLoad: tryRestoreSession,
+  component: LandingPage,
+});
 const signInRoute = createRoute({ getParentRoute: () => rootRoute, path: '/sign-in', component: SignInPage });
 const createAccountRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -53,6 +61,7 @@ const resetPasswordRoute = createRoute({
 const onboardingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/onboarding',
+  beforeLoad: tryRestoreSession,
   component: lazyRouteComponent(() => import('./pages/onboarding'), 'OnboardingPage'),
 });
 const dashboardRoute = createRoute({
