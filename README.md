@@ -29,3 +29,9 @@ pnpm test
 pnpm build
 pnpm format:check
 ```
+
+## Patient web sign-in
+
+The patient app restores a short-lived access token through the same-origin `/api/session` function. Only the refresh token is persistent, in a host-only Secure, HttpOnly, SameSite cookie scoped to that function. Access tokens are only held in memory. Sign out clears the cookie and requests revocation of its refresh token; the proxy and all session responses are non-cacheable.
+
+Deploy the auth API changes before enabling the web branch. For the Vercel project rooted at `apps/web`, keep `VITE_API_URL` configured and set server-side `SONA_API_URL` only if it differs. The server URL must be HTTPS and include the API prefix (for example, `https://your-api.example/api/v1`). Vite supplies the same session proxy for local development with the loopback backend. Use localhost for local Secure cookie support. Test signed-in navigation, hard refresh, and sign-out in a deploy preview with a synthetic account before production.
