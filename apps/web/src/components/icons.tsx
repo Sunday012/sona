@@ -8,6 +8,8 @@ type IconName =
   | 'check'
   | 'chevron'
   | 'clock'
+  | 'eye'
+  | 'eye-off'
   | 'heart'
   | 'home'
   | 'lock'
@@ -44,6 +46,17 @@ export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconN
       <>
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7v5l3 2" />
+      </>
+    ),
+    eye: (
+      <>
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </>
+    ),
+    'eye-off': (
+      <>
+        <path d="m3 3 18 18M10.5 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6s-.8 1.4-2.4 2.8M6.3 7.6C3.5 9.4 2 12 2 12s3.5 6 10 6c1.7 0 3.2-.4 4.5-1.1M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6" />
       </>
     ),
     heart: (

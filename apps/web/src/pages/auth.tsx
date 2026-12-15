@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import type { ApiError } from '@sona/types';
 import { AuthLayout } from '../components/layout';
+import { PasswordField } from '../components/password-field';
 import { api } from '../lib/api';
 import { getPendingVerification, setPendingVerification, setSession } from '../lib/session';
 
@@ -44,21 +45,17 @@ export function SignInPage() {
           Email address
           <input type="email" name="email" autoComplete="email" required placeholder="you@example.com" />
         </label>
-        <label>
-          <span>
-            Password{' '}
+        <PasswordField
+          name="password"
+          autoComplete="current-password"
+          required
+          placeholder="Enter your password"
+          labelAction={
             <button type="button" className="inline-link">
               Forgot password?
             </button>
-          </span>
-          <input
-            type="password"
-            name="password"
-            autoComplete="current-password"
-            required
-            placeholder="Enter your password"
-          />
-        </label>
+          }
+        />
         {error && <ErrorMessage error={error} />}
         <button className="button form-submit" disabled={loading}>
           {loading ? 'Signing in…' : 'Sign in'}
@@ -129,17 +126,14 @@ export function CreateAccountPage() {
             <option value="US">United States</option>
           </select>
         </label>
-        <label className="full-field">
-          Password
-          <input
-            type="password"
-            name="password"
-            autoComplete="new-password"
-            required
-            minLength={12}
-            placeholder="At least 12 characters"
-          />
-        </label>
+        <PasswordField
+          className="full-field"
+          name="password"
+          autoComplete="new-password"
+          required
+          minLength={12}
+          placeholder="At least 12 characters"
+        />
         <label className="check-label full-field">
           <input type="checkbox" name="terms" required />
           <span>I’m 18 or older and agree to Sona’s terms and privacy notice.</span>
@@ -244,10 +238,13 @@ export function ResetPasswordPage() {
       description="Use a strong password with at least 12 characters."
     >
       <form className="form-stack" onSubmit={submit}>
-        <label>
-          New password
-          <input type="password" name="password" minLength={12} required autoComplete="new-password" />
-        </label>
+        <PasswordField
+          label="New password"
+          name="password"
+          minLength={12}
+          required
+          autoComplete="new-password"
+        />
         {message && <div className="form-success">{message}</div>}
         {error && <ErrorMessage error={error} />}
         <button className="button form-submit" disabled={loading || !token}>
