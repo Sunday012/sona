@@ -30,7 +30,7 @@ export function PublicHeader() {
         <Link to="/sign-in" className="text-link">
           Sign in
         </Link>
-        <Link to="/create-account" className="button button-small">
+        <Link to="/onboarding" className="button button-small">
           Get started
         </Link>
       </div>
