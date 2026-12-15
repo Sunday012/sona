@@ -1,0 +1,380 @@
+.sona-intake {
+  --intake-green: #225449;
+  --intake-ink: #2a2f42;
+  --intake-heading: 'Bricolage Grotesque Variable', sans-serif;
+  --intake-label: 'Plus Jakarta Sans Variable', sans-serif;
+  background: var(--cream);
+  color: var(--intake-ink);
+  min-height: 100svh;
+  font:
+    400 16px/1.33 'Hanken Grotesk Variable',
+    sans-serif;
+}
+
+.sona-intake__aside {
+  display: none;
+}
+.sona-intake__screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.sona-intake__progress {
+  height: 5px;
+  background: white;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.sona-intake__progress span {
+  display: block;
+  height: 100%;
+  background: var(--intake-green);
+  border-radius: inherit;
+}
+.sona-intake__toolbar {
+  margin: 16px 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  text-align: center;
+  min-height: 44px;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sona-intake__back {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  justify-self: start;
+}
+.sona-intake__sign-in {
+  justify-self: end;
+  color: var(--intake-green);
+  text-underline-offset: 3px;
+}
+
+.sona-intake__content {
+  flex: 1;
+}
+.sona-intake h1,
+.sona-intake__lead {
+  margin: 0;
+  font-family: var(--intake-heading);
+  font-variation-settings:
+    'opsz' 14,
+    'wdth' 100;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sona-intake h1:focus {
+  outline: none;
+}
+.sona-intake h1.sona-intake__display {
+  font-size: 34px;
+  padding-inline: 8px;
+}
+.sona-intake__lead {
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+.sona-intake em {
+  font-style: normal;
+  color: var(--intake-green);
+}
+.sona-intake__description {
+  margin: 4px 0 0;
+}
+.sona-intake__story {
+  margin-top: 24px;
+}
+.sona-intake__topics,
+.sona-intake__choices,
+.sona-intake__location {
+  margin-top: 24px;
+}
+.sona-intake__topics,
+.sona-intake__topic-row {
+  display: flex;
+  gap: 8px;
+}
+.sona-intake__topics {
+  flex-direction: column;
+}
+.sona-intake__topic-row {
+  flex-wrap: wrap;
+}
+.sona-intake__topics button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #3a2c2a;
+  background: #fff;
+  border-radius: 999px;
+  color: #3a2c2a;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sona-intake__topics button[data-roomy='true']:not([aria-pressed='true']) {
+  padding-inline-start: 25px;
+}
+.sona-intake__topics button[aria-pressed='true'] {
+  color: white;
+  font-weight: 700;
+  border-color: var(--intake-green);
+  background: var(--intake-green);
+}
+.sona-intake__choices {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin-inline: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.sona-intake__choices label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 20px 12px 15px;
+  font: 500 14px/21px var(--intake-label);
+  color: #1a1a1a;
+  border: 1px solid #d4dce1;
+  background: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.sona-intake__choices label[data-selected='true'] {
+  border-color: var(--intake-green);
+  background: #e9f3f0;
+}
+.sona-intake__choices input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.sona-intake__choices img {
+  flex: none;
+}
+.sona-intake__location {
+  display: flex;
+  min-height: 52px;
+  border: 1px solid #bebebe;
+  border-radius: 8px;
+  background: #fff;
+}
+.sona-intake__location > span {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  background: #f4fbf8;
+  border-inline-end: 1px solid var(--line);
+  border-radius: 7px 0 0 7px;
+}
+.sona-intake__location img {
+  height: 17px;
+  width: 18px;
+  object-fit: cover;
+}
+.sona-intake__location select {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  color: var(--intake-ink);
+  border: 0;
+  padding: 0 12px;
+  font-family: var(--intake-label);
+}
+.sona-intake__story {
+  display: grid;
+  gap: 8px;
+  color: #484848;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sona-intake__story textarea {
+  border: 1px solid #c0c0c0;
+  border-radius: 16px;
+  min-height: 149px;
+  resize: vertical;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--intake-ink);
+  font:
+    400 16px/1.35 'Hanken Grotesk Variable',
+    sans-serif;
+  background: #fff;
+}
+.sona-intake__story textarea::placeholder {
+  color: #666d83;
+}
+.sona-intake__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 24px 8px 0;
+  padding: 10px;
+  border-radius: 16px;
+  background: #f59b7e;
+  color: #302320;
+}
+.sona-intake__privacy img {
+  flex: none;
+}
+.sona-intake__preview {
+  color: #565b66;
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+.sona-intake__error {
+  color: #8d2733;
+  margin: 16px 0 0;
+}
+.sona-intake__footer {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.sona-intake .sona-intake__continue,
+.sona-intake__secondary {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid var(--intake-green);
+  border-radius: 999px;
+  font: 700 14px/21px var(--intake-label);
+  cursor: pointer;
+}
+.sona-intake .sona-intake__continue {
+  background: var(--intake-green);
+}
+.sona-intake .sona-intake__continue:disabled {
+  cursor: not-allowed;
+}
+.sona-intake__secondary {
+  background: transparent;
+  color: var(--intake-ink);
+}
+.sona-intake :where(button, a, select, textarea):focus-visible,
+.sona-intake__choices label:has(input:focus-visible) {
+  outline: 2px solid var(--intake-green);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .sona-intake {
+    padding: clamp(24px, 4vw, 64px);
+  }
+  .sona-intake__layout {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.25fr);
+    max-width: 1110px;
+    margin-inline: auto;
+    overflow: clip;
+    border-radius: 28px;
+    background: #fffdf6;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .sona-intake__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: clamp(24px, 4vw, 56px);
+  }
+  .sona-intake__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 30px/1 var(--intake-heading);
+    text-decoration: none;
+  }
+  .sona-intake__brand img {
+    width: 36px;
+    height: 36px;
+  }
+  .sona-intake__aside p {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .sona-intake__aside h2 {
+    font: 700 clamp(32px, 4vw, 56px)/1.03 var(--intake-heading);
+    margin: 16px 0;
+  }
+  .sona-intake__aside span {
+    color: var(--sage-light);
+  }
+  .sona-intake__screen {
+    padding: clamp(24px, 4vw, 56px);
+    min-height: min(760px, 90svh);
+  }
+  .sona-intake h1,
+  .sona-intake__lead {
+    font-size: 32px;
+  }
+  .sona-intake h1.sona-intake__display {
+    font-size: 42px;
+    padding-inline: 0;
+  }
+  .sona-intake__mobile-break {
+    display: none;
+  }
+  .sona-intake__topics {
+    flex-flow: row wrap;
+  }
+  .sona-intake__topic-row {
+    display: contents;
+  }
+  .sona-intake__topics button[data-roomy='true']:not([aria-pressed='true']) {
+    padding-inline-start: 14px;
+  }
+}
+.sona-intake__progress--topics {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .sona-intake__screen {
+    padding-top: 44px;
+  }
+  .sona-intake__screen[data-step='age'] {
+    padding-top: 68px;
+  }
+  .sona-intake__screen[data-step='age'] .sona-intake__lead {
+    margin-bottom: 22px;
+  }
+  .sona-intake__screen:not([data-step='topics']) .sona-intake__toolbar {
+    min-height: 22px;
+    margin: 0;
+  }
+  .sona-intake__screen:not([data-step='topics']) .sona-intake__back {
+    width: 32px;
+    height: 32px;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+}

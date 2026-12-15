@@ -5,6 +5,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  lazyRouteComponent,
   Outlet,
   redirect,
   RouterProvider,
@@ -12,7 +13,6 @@ import {
 import { CreateAccountPage, ResetPasswordPage, SignInPage, VerifyEmailPage } from './pages/auth';
 import { DashboardPage } from './pages/dashboard';
 import { LandingPage } from './pages/landing';
-import { OnboardingPage } from './pages/onboarding';
 import { SupportPage } from './pages/support';
 import { hasSession } from './lib/session';
 import './styles.css';
@@ -53,8 +53,7 @@ const resetPasswordRoute = createRoute({
 const onboardingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/onboarding',
-  beforeLoad: requireSession,
-  component: OnboardingPage,
+  component: lazyRouteComponent(() => import('./pages/onboarding'), 'OnboardingPage'),
 });
 const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,

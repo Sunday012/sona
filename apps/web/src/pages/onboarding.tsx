@@ -1,164 +1,283 @@
-import { useNavigate } from '@tanstack/react-router';
-import { useState, type FormEvent } from 'react';
-import type { ApiError, CommunicationMode } from '@sona/types';
-import { Icon } from '../components/icons';
-import { Logo } from '../components/layout';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/plus-jakarta-sans';
+import topicsProgress from '../assets/onboarding/topics-progress.svg';
+import back from '../assets/onboarding/back.svg';
+import check from '../assets/onboarding/check.svg';
+import radioOn from '../assets/onboarding/radio-on.svg';
+import radioOff from '../assets/onboarding/radio-off.svg';
+import lock from '../assets/onboarding/lock.svg';
+import nigeria from '../assets/onboarding/nigeria.png';
 import { api } from '../lib/api';
+import { hasSession } from '../lib/session';
+import {
+  canComplete,
+  countries,
+  onboardingPayload,
+  steps,
+  toggleChoice,
+  topicRows,
+  under18,
+  type Answers,
+} from './onboarding-steps';
+import './onboarding.css';
 
-const goals = [
-  'Managing anxiety',
-  'Academic stress',
-  'Relationships',
-  'Low mood',
-  'Career pressure',
-  'Self-esteem',
-];
-const modes: Array<{
-  value: CommunicationMode;
-  icon: 'chat' | 'audio' | 'video';
-  label: string;
-  copy: string;
-}> = [
-  { value: 'CHAT', icon: 'chat', label: 'Chat', copy: 'Write at your pace' },
-  { value: 'AUDIO', icon: 'audio', label: 'Audio', copy: 'Talk without video' },
-  { value: 'VIDEO', icon: 'video', label: 'Video', copy: 'Connect face-to-face' },
-];
+// No sensitive questionnaire answers go into browser storage, URLs, or analytics.
+let pendingSignup: Pick<Answers, 'topics' | 'age' | 'mode'> | undefined;
 
 export function OnboardingPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<CommunicationMode>('CHAT');
-  const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
+  const [answers, setAnswers] = useState<Answers>(() => pendingSignup ?? {});
+  const [index, setIndex] = useState(() => (pendingSignup && hasSession() ? steps.length - 1 : 0));
+  const [story, setStory] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  function toggleGoal(goal: string) {
-    setSelectedGoals((current) =>
-      current.includes(goal) ? current.filter((item) => item !== goal) : [...current, goal],
-    );
-  }
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setLoading(true);
+  const [saving, setSaving] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const submitInFlight = useRef(false);
+  const step = steps[index]!;
+  const last = index === steps.length - 1;
+  const signedIn = hasSession();
+  const selected = answers[step.id] ?? [];
+  const age = answers.age?.[0];
+  const isMinor = step.id === 'age' && age === under18;
+  const navigateStep = (next: number) => {
     setError('');
-    const data = new FormData(event.currentTarget);
+    setIndex(next);
+  };
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    heading.current?.focus({ preventScroll: true });
+  }, [index]);
+
+  function select(value: string, multiple = false) {
+    setError('');
+    setAnswers((current) => ({
+      ...current,
+      [step.id]: toggleChoice(current[step.id] ?? [], value, multiple),
+    }));
+  }
+  async function finish(destination: '/create-account' | '/sign-in' = '/create-account') {
+    if (!canComplete(age)) {
+      navigateStep(1);
+      return;
+    }
+    if (submitInFlight.current) return;
+    if (!signedIn) {
+      pendingSignup = { age: answers.age!, topics: answers.topics ?? [], mode: answers.mode ?? [] };
+      await navigate({ to: destination });
+      return;
+    }
+    submitInFlight.current = true;
+    setSaving(true);
+    setError('');
     try {
-      await api.updatePatientProfile({
-        preferredDisplayName: String(data.get('displayName')),
-        ageRange: String(data.get('ageRange')),
-        communicationPreference: mode,
-        supportGoals: selectedGoals,
-        emailNotifications: data.get('emailNotifications') === 'on',
-        pushNotifications: data.get('pushNotifications') === 'on',
-        completeOnboarding: true,
-      });
+      await api.updatePatientProfile(onboardingPayload(answers));
+      pendingSignup = undefined;
       await navigate({ to: '/app' });
-    } catch (cause) {
-      setError((cause as ApiError).message ?? 'We could not save your preferences.');
+    } catch {
+      setError('We couldn’t save your preferences. Please try again.');
     } finally {
-      setLoading(false);
+      submitInFlight.current = false;
+      setSaving(false);
     }
   }
+
+  const supported = ['topics', 'age', 'mode'].includes(step.id);
   return (
-    <main className="onboarding-page">
-      <header>
-        <Logo />
-        <span>Step 1 of 1</span>
-        <div className="progress-track">
-          <i />
-        </div>
-      </header>
-      <section className="onboarding-card">
-        <p className="eyebrow">Make Sona yours</p>
-        <h1>How can we support you?</h1>
-        <p className="form-intro">
-          You can change these preferences any time. Share only what feels comfortable.
-        </p>
-        <form className="onboarding-form" onSubmit={submit}>
-          <div className="form-section">
-            <h2>What should we call you?</h2>
-            <label>
-              Preferred name
-              <input name="displayName" required minLength={2} placeholder="The name you’d like us to use" />
-            </label>
-            <label>
-              Age range
-              <select name="ageRange" required defaultValue="">
-                <option value="" disabled>
-                  Select an age range
-                </option>
-                <option>18–24</option>
-                <option>25–34</option>
-                <option>35–44</option>
-                <option>45–54</option>
-                <option>55+</option>
-              </select>
-            </label>
+    <main className="sona-intake">
+      <div className="sona-intake__layout">
+        <aside className="sona-intake__aside">
+          <Link to="/" className="sona-intake__brand" aria-label="Sona home">
+            <img src="/icons/sona.svg" alt="" /> sona
+          </Link>
+          <div>
+            <p>YOUR SONA SPACE</p>
+            <h2>Let’s find someone who understands you.</h2>
+            <span>Take it one question at a time.</span>
           </div>
-          <div className="form-section">
-            <h2>How do you prefer to talk?</h2>
-            <div className="choice-grid">
-              {modes.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  className={mode === item.value ? 'selected' : ''}
-                  onClick={() => setMode(item.value)}
-                >
-                  <Icon name={item.icon} />
-                  <strong>{item.label}</strong>
-                  <span>{item.copy}</span>
-                  {mode === item.value && (
-                    <i>
-                      <Icon name="check" />
-                    </i>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="form-section">
-            <h2>What would you like support with?</h2>
-            <p>Choose as many as you like.</p>
-            <div className="chip-grid">
-              {goals.map((goal) => (
-                <button
-                  type="button"
-                  key={goal}
-                  className={selectedGoals.includes(goal) ? 'selected' : ''}
-                  onClick={() => toggleGoal(goal)}
-                >
-                  {goal}
-                  {selectedGoals.includes(goal) && <Icon name="check" />}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="form-section">
-            <h2>Gentle reminders</h2>
-            <label className="toggle-row">
-              <span>
-                <strong>Email updates</strong>
-                <small>Session confirmations and important account updates</small>
-              </span>
-              <input type="checkbox" name="emailNotifications" defaultChecked />
-            </label>
-            <label className="toggle-row">
-              <span>
-                <strong>Push notifications</strong>
-                <small>Know when a therapist is ready to connect</small>
-              </span>
-              <input type="checkbox" name="pushNotifications" defaultChecked />
-            </label>
-          </div>
-          {error && (
-            <div className="form-error" role="alert">
-              {error}
-            </div>
+          <p className="sona-intake__aside-step">
+            Step {index + 1} of {steps.length}
+          </p>
+        </aside>
+        <div className="sona-intake__screen" data-step={step.id}>
+          {step.id === 'age' && (
+            <p className="sona-intake__lead">
+              Let’s find someone
+              <br className="sona-intake__mobile-break" /> who understands <em>you</em>
+            </p>
           )}
-          <button className="button form-submit" disabled={loading}>
-            {loading ? 'Saving…' : 'Enter my Sona space'} <Icon name="arrow" />
-          </button>
-        </form>
-      </section>
+
+          <header className="sona-intake__header">
+            <div
+              className={`sona-intake__progress${index === 0 ? ' sona-intake__progress--topics' : ''}`}
+              role="progressbar"
+              aria-label="Onboarding progress"
+              aria-valuemin={0}
+              aria-valuemax={steps.length}
+              aria-valuenow={index + 1}
+            >
+              {index === 0 ? (
+                <img src={topicsProgress} alt="" />
+              ) : (
+                <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
+              )}
+            </div>
+            <div className="sona-intake__toolbar">
+              {index === 0 ? (
+                <Link to="/" className="sona-intake__back" aria-label="Back to Sona home">
+                  <img src={back} alt="" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="sona-intake__back"
+                  aria-label="Previous step"
+                  disabled={saving}
+                  onClick={() => navigateStep(index - 1)}
+                >
+                  <img src={back} alt="" />
+                </button>
+              )}
+              <span>{index === 0 ? 'AREAS OF SUPPORT' : last ? 'YOUR STORY' : ''}</span>
+              {index === 0 && !signedIn && (
+                <Link className="sona-intake__sign-in" to="/sign-in">
+                  Sign in
+                </Link>
+              )}
+            </div>
+          </header>
+
+          <div className="sona-intake__content">
+            <h1 className={index === 0 || last ? 'sona-intake__display' : ''} ref={heading} tabIndex={-1}>
+              {index === 0 ? (
+                <>
+                  What has brought you to <em>Sona?</em>
+                </>
+              ) : last ? (
+                <>
+                  Say it <em>in your own words.</em>
+                </>
+              ) : (
+                step.title
+              )}
+            </h1>
+            {step.description && <p className="sona-intake__description">{step.description}</p>}
+            {index === 0 && (
+              <div className="sona-intake__topics" role="group" aria-label="Areas of support">
+                {topicRows.map((row) => (
+                  <div key={row[0]} className="sona-intake__topic-row">
+                    {row.map((topic) => {
+                      const active = selected.includes(topic);
+                      const prominent = ['Anxiety', 'Academic pressure', 'Sleep-related concerns'].includes(
+                        topic,
+                      );
+                      return (
+                        <button
+                          key={topic}
+                          type="button"
+                          aria-pressed={active}
+                          data-roomy={prominent}
+                          onClick={() => select(topic, true)}
+                        >
+                          {active && <img src={check} alt="" />}
+                          {topic}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            )}
+            {step.options && (
+              <fieldset className="sona-intake__choices" aria-label={step.title}>
+                {step.options.map((option) => (
+                  <label key={option} data-selected={selected.includes(option)}>
+                    <input
+                      type={step.multiple ? 'checkbox' : 'radio'}
+                      name={step.id}
+                      value={option}
+                      checked={selected.includes(option)}
+                      onChange={() => select(option, step.multiple)}
+                    />
+                    <span>{option}</span>
+                    <img src={selected.includes(option) ? radioOn : radioOff} alt="" />
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            {step.id === 'location' && (
+              <label className="sona-intake__location">
+                <span>{selected[0] === 'NG' && <img src={nigeria} alt="" />}</span>
+                <select
+                  aria-label={step.title}
+                  value={selected[0] ?? ''}
+                  onChange={(event) => select(event.target.value)}
+                >
+                  <option value="">Select a country</option>
+                  {countries.map(([code, name]) => (
+                    <option key={code} value={code}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {last && (
+              <>
+                <label className="sona-intake__story">
+                  WHAT ARE YOU GOING THROUGH?
+                  <textarea
+                    value={story}
+                    onChange={(event) => setStory(event.target.value)}
+                    maxLength={2000}
+                    autoComplete="off"
+                    placeholder="e.g. I’ve been struggling to sleep before exams and I feel on edge most days…"
+                    aria-describedby="story-privacy"
+                  />
+                </label>
+                <p id="story-privacy" className="sona-intake__privacy">
+                  <img src={lock} alt="" /> This step is a preview. Your note won’t be saved or shared. Please
+                  don’t enter personal details.
+                </p>
+              </>
+            )}
+            {!supported && !last && (
+              <p className="sona-intake__preview">Optional preview question. This answer won’t be saved.</p>
+            )}
+            {isMinor && (
+              <p className="sona-intake__error" role="alert">
+                Sona accounts are currently only available to adults aged 18 and over.
+              </p>
+            )}
+            {error && (
+              <p className="sona-intake__error" role="alert">
+                {error}
+              </p>
+            )}
+          </div>
+          <footer className="sona-intake__footer">
+            <button
+              className="button sona-intake__continue"
+              type="button"
+              disabled={saving || (step.id === 'age' && !canComplete(age))}
+              onClick={() => (last ? void finish() : navigateStep(index + 1))}
+            >
+              {saving ? 'Saving…' : last ? (signedIn ? 'Finish setup' : 'Continue with email') : 'Continue'}
+            </button>
+            {last && !signedIn && (
+              <button
+                className="sona-intake__secondary"
+                type="button"
+                onClick={() => void finish('/sign-in')}
+              >
+                I already have an account
+              </button>
+            )}
+          </footer>
+        </div>
+      </div>
     </main>
   );
 }
