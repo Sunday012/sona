@@ -1,10 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { Icon } from '../components/icons';
 import { Logo, PublicHeader } from '../components/layout';
+import { MobileWelcome } from './mobile-welcome';
 
-export function LandingPage() {
+function DesktopLanding() {
   return (
-    <div className="marketing-page">
+    <div className="marketing-page sona-desktop-landing">
       <PublicHeader />
       <main>
         <section className="hero">
@@ -18,7 +19,7 @@ export function LandingPage() {
               too much.
             </p>
             <div className="hero-actions">
-              <Link to="/create-account" className="button">
+              <Link to="/onboarding" className="button">
                 Find support <Icon name="arrow" />
               </Link>
               <a href="#how-it-works" className="button button-ghost">
@@ -129,7 +130,7 @@ export function LandingPage() {
             <p className="eyebrow">Simple by design</p>
             <h2>Support in three gentle steps.</h2>
             <p>We’ve made getting help feel less clinical and more human.</p>
-            <Link to="/create-account" className="button button-light">
+            <Link to="/onboarding" className="button button-light">
               Start your journey <Icon name="arrow" />
             </Link>
           </div>
@@ -192,7 +193,7 @@ export function LandingPage() {
             <Icon name="heart" />
             <h2>You don’t have to figure it all out today.</h2>
             <p>Just take the first small step. We’ll meet you there.</p>
-            <Link to="/create-account" className="button button-light">
+            <Link to="/onboarding" className="button button-light">
               Find support now <Icon name="arrow" />
             </Link>
           </div>
@@ -209,5 +210,14 @@ export function LandingPage() {
         <span>© 2026 Sona Health</span>
       </footer>
     </div>
+  );
+}
+
+export function LandingPage() {
+  return (
+    <>
+      <MobileWelcome />
+      <DesktopLanding />
+    </>
   );
 }

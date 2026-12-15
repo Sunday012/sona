@@ -1,0 +1,35 @@
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+} from '@tanstack/react-router';
+import { renderToString } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { LandingPage } from './landing';
+
+describe('Sona onboarding entry points', () => {
+  it('keeps the desktop landing and routes both Get Started buttons to onboarding', async () => {
+    const root = createRootRoute();
+    const routeTree = root.addChildren([
+      createRoute({ getParentRoute: () => root, path: '/', component: LandingPage }),
+      createRoute({ getParentRoute: () => root, path: '/onboarding' }),
+      createRoute({ getParentRoute: () => root, path: '/sign-in' }),
+      createRoute({ getParentRoute: () => root, path: '/create-account' }),
+    ]);
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ['/'] }),
+    });
+    await router.load();
+
+    const markup = renderToString(<RouterProvider router={router} />);
+    expect(markup).toContain('Someone to talk to.');
+    expect(markup).toContain('Feel better, sooner with someone who');
+    expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get Started<\/a>/);
+    expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get started<\/a>/);
+    expect(markup).toMatch(/<a[^>]+href="\/sign-in"[^>]*>I already have an account<\/a>/);
+    expect(markup).not.toContain('I already have a Sona ID');
+  });
+});

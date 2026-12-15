@@ -1,5 +1,5 @@
-const CACHE_NAME = 'sona-shell-v1';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/sona.svg'];
+const CACHE_NAME = 'sona-shell-v2';
+const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/sona.svg', '/favicon.ico'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
