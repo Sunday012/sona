@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sona-shell-v2';
+const CACHE_NAME = 'sona-shell-v3';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/sona.svg', '/favicon.ico'];
 
 self.addEventListener('install', (event) => {
