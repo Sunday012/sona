@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
-import topicsProgress from '../assets/onboarding/topics-progress.svg';
 import back from '../assets/onboarding/back.svg';
 import check from '../assets/onboarding/check.svg';
 import radioOn from '../assets/onboarding/radio-on.svg';
@@ -22,6 +21,7 @@ import {
   under18,
   type Answers,
 } from './onboarding-steps';
+import { onboardingProgress } from './onboarding-navigation';
 import './onboarding.css';
 
 // No sensitive questionnaire answers go into browser storage, URLs, or analytics.
@@ -111,18 +111,19 @@ export function OnboardingPage() {
 
           <header className="sona-intake__header">
             <div
-              className={`sona-intake__progress${index === 0 ? ' sona-intake__progress--topics' : ''}`}
+              className="sona-intake__progress"
               role="progressbar"
               aria-label="Onboarding progress"
               aria-valuemin={0}
               aria-valuemax={steps.length}
               aria-valuenow={index + 1}
+              aria-valuetext={`Step ${index + 1} of ${steps.length}`}
             >
-              {index === 0 ? (
-                <img src={topicsProgress} alt="" />
-              ) : (
-                <span style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
-              )}
+              {onboardingProgress(index, steps.length).map((percent, segment) => (
+                <span className="sona-intake__progress-track" key={segment} aria-hidden="true">
+                  <i style={{ width: `${percent}%` }} />
+                </span>
+              ))}
             </div>
             <div className="sona-intake__toolbar">
               {index === 0 ? (
