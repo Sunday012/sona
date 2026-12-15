@@ -1,4 +1,4 @@
-import type { CommunicationMode } from '@sona/types';
+import type { PatientOnboardingInput } from '@sona/types';
 
 export const topicRows = [
   ['Depression', 'Anxiety', 'Stress'],
@@ -164,24 +164,43 @@ export const steps: readonly Step[] = [
 ];
 
 export type Answers = Record<string, string[]>;
-const modes: Record<string, CommunicationMode> = {
-  'Text-based sessions': 'CHAT',
-  'Audio calls': 'AUDIO',
-  'Video calls': 'VIDEO',
-};
-export function canComplete(age: string | undefined) {
-  return ageGroups.some((option) => option === age && option !== under18);
+const apiAge = {
+  '18–24': '18–24',
+  '25–34': '25–34',
+  '35–44': '35–44',
+  '45–54': '45–54',
+  '55 and above': '55+',
+} as const;
+
+export function canComplete(age: string | undefined): age is keyof typeof apiAge {
+  return age !== undefined && Object.hasOwn(apiAge, age);
 }
-export function onboardingPayload(answers: Answers) {
+
+export function onboardingPayload(answers: Answers, story?: string): PatientOnboardingInput {
   const age = answers.age?.[0];
   if (!canComplete(age)) throw new Error('Choose an eligible age group before continuing.');
+  const selected = (key: string) => answers[key]?.[0];
   return {
-    ageRange: age === '55 and above' ? '55+' : age,
+    ageRange: apiAge[age],
     supportGoals: answers.topics ?? [],
-    communicationPreference: modes[answers.mode?.[0] ?? ''],
-    completeOnboarding: true,
+    preferences: {
+      gender: selected('gender'),
+      relationship: selected('relationship'),
+      religion: selected('religion'),
+      faithMatch: selected('faith-match'),
+      countryCode: selected('location'),
+      languages: answers.language,
+      professionalPreference: selected('professional'),
+      sessionFormat: selected('mode'),
+      faithSessions: selected('faith-sessions'),
+      availability: answers.availability,
+      concernDuration: selected('duration'),
+      priorSupport: selected('experience'),
+    },
+    story: story?.trim() || undefined,
   };
 }
+
 export function toggleChoice(values: string[], value: string, multiple: boolean) {
   if (!multiple) return [value];
   return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];

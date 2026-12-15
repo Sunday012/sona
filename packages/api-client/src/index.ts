@@ -4,6 +4,7 @@ import type {
   CommunicationMode,
   HealthResponse,
   IntakeCategory,
+  PatientOnboardingInput,
   PatientProfile,
   RegistrationResponse,
   Session,
@@ -106,6 +107,12 @@ export class SonaApiClient {
   }) {
     return this.request<PatientProfile>('/patients/me', {
       method: 'PATCH',
+      body: JSON.stringify(input),
+    });
+  }
+  savePatientOnboarding(input: PatientOnboardingInput) {
+    return this.request<void>('/patients/me/onboarding', {
+      method: 'PUT',
       body: JSON.stringify(input),
     });
   }

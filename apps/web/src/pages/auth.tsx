@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useState, type FormEvent } from 'react';
 import type { ApiError } from '@sona/types';
 import { AuthLayout } from '../components/layout';
@@ -64,7 +64,7 @@ export function SignInPage() {
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
         <p className="form-switch">
-          New to Sona? <a href="/create-account">Create an account</a>
+          New to Sona? <Link to="/create-account">Create an account</Link>
         </p>
       </form>
     </AuthLayout>
@@ -153,7 +153,7 @@ export function CreateAccountPage() {
           {loading ? 'Creating your space…' : 'Create my account'}
         </button>
         <p className="form-switch full-field">
-          Already have an account? <a href="/sign-in">Sign in</a>
+          Already have an account? <Link to="/sign-in">Sign in</Link>
         </p>
       </form>
     </AuthLayout>
@@ -208,6 +208,9 @@ export function VerifyEmailPage() {
         <button type="button" className="button button-ghost form-submit" onClick={resend}>
           Send a new link
         </button>
+        <p className="form-switch">
+          Already verified in another tab? <Link to="/sign-in">Sign in here</Link>
+        </p>
       </form>
     </AuthLayout>
   );
