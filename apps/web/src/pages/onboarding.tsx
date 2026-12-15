@@ -102,29 +102,7 @@ export function OnboardingPage() {
           </p>
         </aside>
         <div className="sona-intake__screen" data-step={step.id}>
-          {step.id === 'age' && (
-            <p className="sona-intake__lead">
-              Let’s find someone
-              <br className="sona-intake__mobile-break" /> who understands <em>you</em>
-            </p>
-          )}
-
           <header className="sona-intake__header">
-            <div
-              className="sona-intake__progress"
-              role="progressbar"
-              aria-label="Onboarding progress"
-              aria-valuemin={0}
-              aria-valuemax={steps.length}
-              aria-valuenow={index + 1}
-              aria-valuetext={`Step ${index + 1} of ${steps.length}`}
-            >
-              {onboardingProgress(index, steps.length).map((percent, segment) => (
-                <span className="sona-intake__progress-track" key={segment} aria-hidden="true">
-                  <i style={{ width: `${percent}%` }} />
-                </span>
-              ))}
-            </div>
             <div className="sona-intake__toolbar">
               {index === 0 ? (
                 <Link to="/" className="sona-intake__back" aria-label="Back to Sona home">
@@ -147,6 +125,23 @@ export function OnboardingPage() {
                   Sign in
                 </Link>
               )}
+            </div>
+            {step.id === 'age' && (
+              <p className="sona-intake__lead">
+                Let’s find someone
+                <br className="sona-intake__mobile-break" /> who understands <em>you</em>
+              </p>
+            )}
+            <div
+              className="sona-intake__progress"
+              role="progressbar"
+              aria-label="Onboarding progress"
+              aria-valuemin={0}
+              aria-valuemax={steps.length}
+              aria-valuenow={index + 1}
+              aria-valuetext={`Step ${index + 1} of ${steps.length}`}
+            >
+              <span style={{ width: `${onboardingProgress(index, steps.length)}%` }} aria-hidden="true" />
             </div>
           </header>
 

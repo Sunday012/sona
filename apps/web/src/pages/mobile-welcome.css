@@ -7,15 +7,25 @@
     display: none;
   }
 
+  html:has(.sona-mobile-welcome),
+  body:has(.sona-mobile-welcome) {
+    background: #fffcf8;
+  }
+
+  body:has(.sona-mobile-welcome) {
+    min-height: 100dvh;
+  }
+
   .sona-mobile-welcome {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
-    min-height: 100svh;
-    padding: max(env(safe-area-inset-top, 0px), clamp(24px, calc(100svh - 666px), 146px))
-      max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px))
-      max(16px, env(safe-area-inset-left, 0px));
-    background: var(--cream);
+    gap: clamp(24px, 5dvh, 44px);
+    min-height: 100dvh;
+    padding: max(env(safe-area-inset-top, 0px), 24px) max(16px, env(safe-area-inset-right, 0px))
+      max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: radial-gradient(ellipse at 50% 24%, #fff 0%, #fffcf8 62%, #fdf6ed 100%);
     color: #2a2f42;
     text-align: center;
     font:
@@ -23,15 +33,24 @@
       sans-serif;
   }
 
-  .sona-mobile-welcome__art {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 19px;
+  .sona-mobile-welcome__brand {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    color: var(--ink);
+    font:
+      700 42px/1 'Plus Jakarta Sans Variable',
+      sans-serif;
+    letter-spacing: -0.05em;
   }
 
-  .sona-mobile-welcome__copy,
-  .sona-mobile-welcome__actions {
+  .sona-mobile-welcome__art {
+    display: block;
+    width: clamp(78px, 24vw, 96px);
+    height: auto;
+  }
+
+  .sona-mobile-welcome__reveal {
     width: 100%;
     max-width: 343px;
   }
@@ -55,14 +74,13 @@
 
   .sona-mobile-welcome__copy p {
     margin: 8px 0 0;
-    min-height: 62px;
   }
 
   .sona-mobile-welcome__actions {
     display: grid;
     justify-items: center;
     gap: 8px;
-    margin-top: 26px;
+    margin-top: 22px;
   }
 
   .sona-mobile-welcome .sona-mobile-welcome__start {
@@ -89,5 +107,40 @@
   .sona-mobile-welcome a:focus-visible {
     outline: 2px solid #24594d;
     outline-offset: 3px;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .sona-mobile-welcome__brand {
+    animation: sona-brand-settle 420ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sona-mobile-welcome__reveal {
+    animation: sona-welcome-reveal 360ms 400ms ease-out both;
+  }
+
+  .sona-mobile-welcome:focus-within .sona-mobile-welcome__brand,
+  .sona-mobile-welcome:focus-within .sona-mobile-welcome__reveal {
+    animation: none;
+  }
+}
+
+@keyframes sona-brand-settle {
+  from {
+    transform: translateY(clamp(60px, 12dvh, 108px)) scale(1.06);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sona-welcome-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
