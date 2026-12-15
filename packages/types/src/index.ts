@@ -51,7 +51,11 @@ export interface AuthUser {
   countryCode: string;
   timezone: string;
   createdAt: string;
-  patient?: { onboardingStage: string; onboardingCompletedAt: string | null; displayName: string | null } | null;
+  patient?: {
+    onboardingStage: string;
+    onboardingCompletedAt: string | null;
+    displayName: string | null;
+  } | null;
 }
 
 export interface PatientProfile {
@@ -81,4 +85,24 @@ export interface WellnessSession {
   startedAt?: string | null;
   endedAt?: string | null;
   rating?: number | null;
+}
+
+export interface PatientOnboardingInput {
+  ageRange: '18–24' | '25–34' | '35–44' | '45–54' | '55+';
+  supportGoals: string[];
+  preferences: {
+    gender?: string;
+    relationship?: string;
+    religion?: string;
+    faithMatch?: string;
+    countryCode?: string;
+    languages?: string[];
+    professionalPreference?: string;
+    sessionFormat?: string;
+    faithSessions?: string;
+    availability?: string[];
+    concernDuration?: string;
+    priorSupport?: string;
+  };
+  story?: string;
 }

@@ -16,25 +16,33 @@ describe('Sona patient onboarding', () => {
     expect(onboardingPayload({ age: ['55 and above'] }).ageRange).toBe('55+');
   });
 
-  it('only sends preferences the API already supports', () => {
-    const payload = onboardingPayload({
-      age: ['18–24'],
-      topics: ['Anxiety'],
-      mode: ['Audio calls'],
-      religion: ['Private'],
-      language: ['English'],
-      story: ['Synthetic private note'],
-    });
-    expect(payload).toEqual({
+  it('maps the supported questions and excludes unknown keys', () => {
+    const payload = onboardingPayload(
+      {
+        age: ['18–24'],
+        topics: ['Anxiety'],
+        mode: ['Face-to-face sessions, where available'],
+        religion: ['Prefer not to say'],
+        language: ['English', 'Igbo'],
+        availability: ['Evening'],
+        location: ['NG'],
+        unsupported: ['ignored'],
+      },
+      '  Synthetic note  ',
+    );
+    expect(JSON.parse(JSON.stringify(payload))).toEqual({
       ageRange: '18–24',
       supportGoals: ['Anxiety'],
-      communicationPreference: 'AUDIO',
-      completeOnboarding: true,
+      preferences: {
+        sessionFormat: 'Face-to-face sessions, where available',
+        religion: 'Prefer not to say',
+        languages: ['English', 'Igbo'],
+        availability: ['Evening'],
+        countryCode: 'NG',
+      },
+      story: 'Synthetic note',
     });
-    expect(
-      onboardingPayload({ age: ['18–24'], mode: ['Face-to-face sessions, where available'] })
-        .communicationPreference,
-    ).toBeUndefined();
+    expect(onboardingPayload({ age: ['18–24'] }, '  ').story).toBeUndefined();
   });
 
   it('toggles multiple selections and replaces a single answer', () => {

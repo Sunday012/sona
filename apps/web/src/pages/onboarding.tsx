@@ -25,13 +25,13 @@ import { onboardingProgress } from './onboarding-navigation';
 import './onboarding.css';
 
 // No sensitive questionnaire answers go into browser storage, URLs, or analytics.
-let pendingSignup: Pick<Answers, 'topics' | 'age' | 'mode'> | undefined;
+let pendingSignup: { answers: Answers; story: string } | undefined;
 
 export function OnboardingPage() {
   const navigate = useNavigate();
-  const [answers, setAnswers] = useState<Answers>(() => pendingSignup ?? {});
+  const [answers, setAnswers] = useState<Answers>(() => pendingSignup?.answers ?? {});
   const [index, setIndex] = useState(() => (pendingSignup && hasSession() ? steps.length - 1 : 0));
-  const [story, setStory] = useState('');
+  const [story, setStory] = useState(() => pendingSignup?.story ?? '');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -65,7 +65,7 @@ export function OnboardingPage() {
     }
     if (submitInFlight.current) return;
     if (!signedIn) {
-      pendingSignup = { age: answers.age!, topics: answers.topics ?? [], mode: answers.mode ?? [] };
+      pendingSignup = { answers, story };
       await navigate({ to: destination });
       return;
     }
@@ -73,7 +73,7 @@ export function OnboardingPage() {
     setSaving(true);
     setError('');
     try {
-      await api.updatePatientProfile(onboardingPayload(answers));
+      await api.savePatientOnboarding(onboardingPayload(answers, story));
       pendingSignup = undefined;
       await navigate({ to: '/app' });
     } catch {
@@ -84,7 +84,6 @@ export function OnboardingPage() {
     }
   }
 
-  const supported = ['topics', 'age', 'mode'].includes(step.id);
   return (
     <main className="sona-intake">
       <div className="sona-intake__layout">
@@ -239,13 +238,15 @@ export function OnboardingPage() {
                   />
                 </label>
                 <p id="story-privacy" className="sona-intake__privacy">
-                  <img src={lock} alt="" /> This step is a preview. Your note won’t be saved or shared. Please
-                  don’t enter personal details.
+                  <img src={lock} alt="" /> Your note is optional. Sona saves it privately when you finish
+                  setup. It isn’t shared with professionals or monitored for urgent help.
                 </p>
               </>
             )}
-            {!supported && !last && (
-              <p className="sona-intake__preview">Optional preview question. This answer won’t be saved.</p>
+            {last && !signedIn && (
+              <p className="sona-intake__preview">
+                Keep this tab open while you verify your email so you can return and save your answers.
+              </p>
             )}
             {isMinor && (
               <p className="sona-intake__error" role="alert">
