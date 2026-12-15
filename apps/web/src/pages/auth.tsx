@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import type { ApiError } from '@sona/types';
 import { AuthLayout } from '../components/layout';
@@ -16,6 +17,7 @@ function ErrorMessage({ error }: { error: string }) {
 
 export function SignInPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -25,9 +27,9 @@ export function SignInPage() {
     const data = new FormData(event.currentTarget);
     try {
       const session = await api.login(String(data.get('email')), String(data.get('password')));
+      queryClient.clear();
       setSession(session);
-      const me = await api.me();
-      await navigate({ to: me.patient?.onboardingCompletedAt ? '/app' : '/onboarding' });
+      await navigate({ to: '/app', replace: true });
     } catch (cause) {
       setError((cause as ApiError).message ?? 'We could not sign you in.');
     } finally {

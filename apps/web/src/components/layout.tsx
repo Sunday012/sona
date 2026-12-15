@@ -145,7 +145,8 @@ export function AppLayout({
   title,
   subtitle,
   actions,
-}: PropsWithChildren<{ title: string; subtitle?: string; actions?: ReactNode }>) {
+  dashboard = false,
+}: PropsWithChildren<{ title: string; subtitle?: string; actions?: ReactNode; dashboard?: boolean }>) {
   const navigate = useNavigate();
   useSession();
   async function signOut() {
@@ -155,7 +156,7 @@ export function AppLayout({
     await navigate({ to: '/' });
   }
   return (
-    <div className="app-frame">
+    <div className={dashboard ? 'app-frame sona-dashboard' : 'app-frame'}>
       <aside className="sidebar">
         <Logo light />
         <nav aria-label="Patient navigation">

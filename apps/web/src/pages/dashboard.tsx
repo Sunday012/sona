@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { Icon } from '../components/icons';
 import { AppLayout } from '../components/layout';
 import { api } from '../lib/api';
+import './dashboard.css';
 
 function greeting() {
   const hour = new Date().getHours();
@@ -15,7 +16,18 @@ export function DashboardPage() {
   const name = user.data?.patient?.displayName ?? user.data?.alias ?? 'there';
   const active = sessions.data?.find((session) => session.status === 'ACTIVE' || session.status === 'QUEUED');
   return (
-    <AppLayout title={`${greeting()}, ${name}.`} subtitle="How are you feeling today?">
+    <AppLayout dashboard title={`${greeting()}, ${name}.`} subtitle="How are you feeling today?">
+      {user.data?.patient && !user.data.patient.onboardingCompletedAt && (
+        <section className="sona-dashboard__setup" aria-labelledby="dashboard-setup-heading">
+          <div>
+            <h2 id="dashboard-setup-heading">Finish setting up Sona</h2>
+            <p>You can finish your onboarding whenever you’re ready.</p>
+          </div>
+          <Link to="/onboarding" className="button button-small">
+            Continue setup <Icon name="chevron" aria-hidden="true" />
+          </Link>
+        </section>
+      )}
       <section className="dashboard-grid">
         <article className="support-hero-card">
           <div>

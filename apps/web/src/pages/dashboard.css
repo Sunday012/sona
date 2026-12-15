@@ -1,0 +1,116 @@
+.sona-dashboard {
+  --dashboard-ink: #2a2f42;
+  --dashboard-green: #225449;
+  --dashboard-heading: 'Bricolage Grotesque Variable', sans-serif;
+  --dashboard-controls: 'Plus Jakarta Sans Variable', sans-serif;
+  min-height: 100dvh;
+  color: var(--dashboard-ink);
+  background: var(--cream);
+  font:
+    400 16px/1.35 'Hanken Grotesk Variable',
+    sans-serif;
+}
+
+.sona-dashboard .app-main {
+  min-width: 0;
+}
+
+.sona-dashboard .app-topbar {
+  background: #fffdf6;
+}
+
+.sona-dashboard
+  :is(
+    .logo,
+    .page-heading h1,
+    .support-hero-card h2,
+    .check-in-card h2,
+    .section-title h2,
+    .empty-support h3,
+    .sona-dashboard__setup h2
+  ) {
+  font-family: var(--dashboard-heading);
+  font-weight: 700;
+  font-variation-settings:
+    'opsz' 14,
+    'wdth' 100;
+  letter-spacing: -0.02em;
+}
+
+.sona-dashboard .page-heading h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.sona-dashboard .page-heading > div > p:last-child {
+  color: var(--dashboard-ink);
+}
+
+.sona-dashboard .avatar,
+.sona-dashboard .button {
+  font-family: var(--dashboard-controls);
+  font-weight: 700;
+}
+
+.sona-dashboard .button {
+  border-radius: 999px;
+}
+
+.sona-dashboard .support-hero-card {
+  background: var(--dashboard-green);
+}
+
+.sona-dashboard .support-hero-card p {
+  color: #e2efe7;
+}
+
+.sona-dashboard :is(.check-in-card, .dashboard-section, .privacy-reminder, .sona-dashboard__setup) {
+  border-color: #dfe5dd;
+  background: #fffdf8;
+}
+
+.sona-dashboard :is(.microcopy, .mood-row small, .empty-support p, .session-row p, .privacy-reminder p) {
+  color: #4d5955;
+}
+
+.sona-dashboard__setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  margin: 0 0 18px;
+  border: 1px solid;
+  border-radius: 16px;
+}
+
+.sona-dashboard__setup h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.sona-dashboard__setup p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 767px) {
+  .sona-dashboard .dashboard-page {
+    padding-top: 24px;
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sona-dashboard .page-heading {
+    margin-bottom: 20px;
+  }
+
+  .sona-dashboard .support-hero-card {
+    min-height: 290px;
+    padding: 24px;
+  }
+
+  .sona-dashboard .support-hero-card h2 {
+    font-size: 29px;
+  }
+}
