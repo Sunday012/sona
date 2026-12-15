@@ -5,7 +5,7 @@ import type { ApiError } from '@sona/types';
 import { AuthLayout } from '../components/layout';
 import { PasswordField } from '../components/password-field';
 import { api } from '../lib/api';
-import { getPendingVerification, setPendingVerification, setSession } from '../lib/session';
+import { getPendingVerification, setPendingVerification, startBrowserSession } from '../lib/session';
 
 function ErrorMessage({ error }: { error: string }) {
   return (
@@ -26,9 +26,8 @@ export function SignInPage() {
     setLoading(true);
     const data = new FormData(event.currentTarget);
     try {
-      const session = await api.login(String(data.get('email')), String(data.get('password')));
+      await startBrowserSession(String(data.get('email')), String(data.get('password')));
       queryClient.clear();
-      setSession(session);
       await navigate({ to: '/app', replace: true });
     } catch (cause) {
       setError((cause as ApiError).message ?? 'We could not sign you in.');

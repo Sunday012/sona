@@ -13,11 +13,11 @@ import type {
 export class SonaApiClient {
   constructor(
     private readonly baseUrl: string,
-    private readonly getToken: () => string | undefined = () => undefined,
+    private readonly getToken: () => string | undefined | Promise<string | undefined> = () => undefined,
   ) {}
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const token = this.getToken();
+    const token = await this.getToken();
     const response = await fetch(`${this.baseUrl}${path}`, {
       ...init,
       headers: {

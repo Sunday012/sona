@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import { useEffect, useId, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
-import { api } from '../lib/api';
-import { getSession, setSession, useSession } from '../lib/session';
+import { useQueryClient } from '@tanstack/react-query';
+import { endBrowserSession, useSession } from '../lib/session';
 import { Icon } from './icons';
 import accountBack from '../assets/onboarding/back.svg';
 import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
@@ -178,9 +178,12 @@ export function AppLayout({
   dashboard = false,
 }: PropsWithChildren<{ title: string; subtitle?: string; actions?: ReactNode; dashboard?: boolean }>) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const drawerId = useId();
   const drawer = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
   useSession();
   function closeMenu() {
     drawer.current?.close();
@@ -200,10 +203,18 @@ export function AppLayout({
     return () => desktop.removeEventListener('change', handleWidth);
   }, []);
   async function signOut() {
-    const refreshToken = getSession()?.refreshToken;
-    if (refreshToken) await api.logout(refreshToken).catch(() => undefined);
-    setSession(null);
-    await navigate({ to: '/' });
+    if (signingOut) return;
+    setSignOutError('');
+    setSigningOut(true);
+    try {
+      await endBrowserSession();
+      queryClient.clear();
+      await navigate({ to: '/', replace: true });
+    } catch {
+      setSignOutError('We couldn’t sign you out. Check your connection and try again.');
+    } finally {
+      setSigningOut(false);
+    }
   }
   return (
     <div
@@ -219,7 +230,7 @@ export function AppLayout({
             <span>Protected and confidential</span>
           </div>
         </div>
-        <button className="sidebar-signout" type="button" onClick={signOut}>
+        <button className="sidebar-signout" type="button" onClick={signOut} disabled={signingOut}>
           Sign out
         </button>
       </aside>
@@ -251,6 +262,7 @@ export function AppLayout({
           <button
             className="sona-patient-drawer__signout"
             type="button"
+            disabled={signingOut}
             onClick={() => {
               closeMenu();
               void signOut();
@@ -280,6 +292,11 @@ export function AppLayout({
           </div>
         </header>
         <main className="dashboard-page">
+          {signOutError && (
+            <p className="form-error" role="alert">
+              {signOutError}
+            </p>
+          )}
           <div className="page-heading">
             <div>
               <p className="eyebrow">Your Sona space</p>
