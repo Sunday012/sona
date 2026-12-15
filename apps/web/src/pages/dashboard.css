@@ -1,8 +1,8 @@
 .sona-dashboard {
   --dashboard-ink: #2a2f42;
   --dashboard-green: #225449;
-  --dashboard-heading: 'Bricolage Grotesque Variable', sans-serif;
-  --dashboard-controls: 'Plus Jakarta Sans Variable', sans-serif;
+  --dashboard-heading: var(--sona-patient-font);
+  --dashboard-controls: var(--sona-patient-font);
   min-height: 100dvh;
   color: var(--dashboard-ink);
   background: var(--cream);
@@ -31,9 +31,6 @@
   ) {
   font-family: var(--dashboard-heading);
   font-weight: 700;
-  font-variation-settings:
-    'opsz' 14,
-    'wdth' 100;
   letter-spacing: -0.02em;
 }
 

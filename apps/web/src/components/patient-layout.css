@@ -1,0 +1,103 @@
+.sona-patient-frame {
+  --sona-patient-font: 'Outfit Variable', sans-serif;
+  font-family: var(--sona-patient-font);
+}
+
+.sona-patient-frame :is(.logo, .avatar, .page-heading h1, .support-step h2, .step-number, .queue-card h2) {
+  font-family: var(--sona-patient-font);
+}
+
+.sona-patient-frame :is(.page-heading h1, .support-step h2, .queue-card h2) {
+  font-weight: 650;
+}
+
+.sona-patient-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  margin: 0;
+  max-width: calc(100% - 32px);
+  width: 320px;
+  max-height: 100dvh;
+  height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 0 20px 20px 0;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 10px 0 32px rgb(21 63 54 / 16%);
+}
+
+.sona-patient-drawer::backdrop {
+  background: rgb(21 39 34 / 44%);
+}
+
+.sona-patient-drawer__panel {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 24px;
+  padding: max(20px, env(safe-area-inset-top, 0px)) 16px max(20px, env(safe-area-inset-bottom, 0px));
+}
+
+.sona-patient-drawer__header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sona-patient-drawer__header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.sona-patient-drawer nav {
+  display: grid;
+  gap: 8px;
+}
+
+.sona-patient-drawer nav a,
+.sona-patient-drawer__signout {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 550;
+}
+
+.sona-patient-drawer nav a.active {
+  background: #e6efe7;
+  border-color: #b8cbbb;
+}
+
+.sona-patient-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+  cursor: pointer;
+}
+
+.sona-patient-drawer__signout {
+  align-self: stretch;
+  margin-top: auto;
+  cursor: pointer;
+}
+
+.sona-patient-frame .mobile-menu {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
@@ -29,6 +30,7 @@ let pendingSignup: Pick<Answers, 'topics' | 'age' | 'mode'> | undefined;
 
 export function OnboardingPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [answers, setAnswers] = useState<Answers>(() => pendingSignup ?? {});
   const [index, setIndex] = useState(() => (pendingSignup && hasSession() ? steps.length - 1 : 0));
   const [story, setStory] = useState('');
@@ -75,6 +77,7 @@ export function OnboardingPage() {
     try {
       await api.updatePatientProfile(onboardingPayload(answers));
       pendingSignup = undefined;
+      queryClient.removeQueries({ queryKey: ['me'], exact: true });
       await navigate({ to: '/app' });
     } catch {
       setError('We couldn’t save your preferences. Please try again.');
