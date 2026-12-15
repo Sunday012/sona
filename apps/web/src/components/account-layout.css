@@ -113,7 +113,7 @@
 }
 
 .sona-account .form-stack .button-ghost.form-submit {
-  background: transparent;
+  background: var(--white);
   color: var(--sona-account-green);
 }
 
