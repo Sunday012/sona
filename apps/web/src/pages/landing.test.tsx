@@ -42,6 +42,14 @@ describe('Sona onboarding entry points', () => {
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get Started<\/a>/);
     expect(markup).toMatch(/<a[^>]+href="\/onboarding"[^>]*>Get started<\/a>/);
     expect(markup).toMatch(/<a[^>]+href="\/sign-in"[^>]*>Sign in<\/a>/);
+    expect(markup).toContain('Find your way to talk.');
+    expect(markup).toContain('Support in three gentle steps.');
+    expect(markup).toContain('Questions you might have.');
+    expect(markup.match(/<details>/g)).toHaveLength(4);
+    expect(markup).toMatch(/<a href="#faq">FAQ<\/a>/);
+    for (const section of ['why-sona', 'how-it-works', 'safety', 'faq']) {
+      expect(markup.match(new RegExp('id="' + section + '"', 'g'))).toHaveLength(1);
+    }
     expect(markup).not.toContain('I already have a Sona ID');
   });
 });
