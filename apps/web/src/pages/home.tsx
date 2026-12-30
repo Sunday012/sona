@@ -7,7 +7,7 @@ import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
-import { FloatingNav } from './feed';
+import { FloatingNav } from '../components/floating-nav';
 import './explore.css';
 
 const MOODS = [
@@ -124,7 +124,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <FloatingNav active="home" />
+        <FloatingNav active="/home" />
       </main>
     </div>
   );

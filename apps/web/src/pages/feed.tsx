@@ -1,42 +1,15 @@
 import breathingThumbnail from '../assets/explore/box-breathing.png';
 import amaraPortrait from '../assets/explore/dr-amara.png';
 import chidiPortrait from '../assets/explore/dr-chidi.png';
-import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Icon } from '../components/icons';
+import { FloatingNav } from '../components/floating-nav';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import './explore.css';
 
 const TABS = ['For You', 'Videos', 'Medical', 'Mental Health'] as const;
-
-export function FloatingNav({ active }: { active: 'home' | 'feed' }) {
-  return (
-    <nav className="floating-nav" aria-label="Primary">
-      <Link
-        to="/home"
-        className={`floating-nav-item ${active === 'home' ? 'floating-nav-item--active' : ''}`}
-      >
-        <Icon name="home" width={16} height={16} />
-        <span>Home</span>
-      </Link>
-      <Link
-        to="/feed"
-        className={`floating-nav-item ${active === 'feed' ? 'floating-nav-item--active' : ''}`}
-      >
-        <Icon name="feed" width={16} height={16} />
-        <span>Feed</span>
-      </Link>
-      <button type="button" className="floating-nav-item" aria-label="Messages">
-        <Icon name="message" width={16} height={16} />
-      </button>
-      <button type="button" className="floating-nav-item" aria-label="Profile">
-        <Icon name="user" width={16} height={16} />
-      </button>
-    </nav>
-  );
-}
 
 export function FeedPage() {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('For You');
@@ -227,7 +200,7 @@ export function FeedPage() {
           </article>
         )}
 
-        <FloatingNav active="feed" />
+        <FloatingNav active="/feed" />
       </main>
     </div>
   );

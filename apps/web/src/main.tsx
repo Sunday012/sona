@@ -84,6 +84,18 @@ const homeRoute = createRoute({
   path: '/home',
   component: lazyRouteComponent(() => import('./pages/home'), 'HomePage'),
 });
+const messagesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/messages',
+  beforeLoad: tryRestoreSession,
+  component: lazyRouteComponent(() => import('./pages/explore-account'), 'MessagesPage'),
+});
+const profileRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/profile',
+  beforeLoad: tryRestoreSession,
+  component: lazyRouteComponent(() => import('./pages/explore-account'), 'ProfilePage'),
+});
 const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/app',
@@ -108,6 +120,8 @@ const router = createRouter({
     exploreRoute,
     feedRoute,
     homeRoute,
+    messagesRoute,
+    profileRoute,
     dashboardRoute,
     supportRoute,
   ]),

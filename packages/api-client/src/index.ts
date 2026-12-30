@@ -2,6 +2,8 @@ import type {
   ApiError,
   AuthUser,
   CommunicationMode,
+  DirectChatSummary,
+  DirectChatTranscript,
   HealthResponse,
   IntakeCategory,
   PatientProfile,
@@ -109,6 +111,17 @@ export class SonaApiClient {
       body: JSON.stringify(input),
     });
   }
+  directChats(signal?: AbortSignal) {
+    return this.request<DirectChatSummary[]>('/direct-chats', { signal, cache: 'no-store' });
+  }
+
+  directChatMessages(chatId: string, signal?: AbortSignal) {
+    return this.request<DirectChatTranscript>(`/direct-chats/${encodeURIComponent(chatId)}/messages`, {
+      signal,
+      cache: 'no-store',
+    });
+  }
+
   sessions() {
     return this.request<WellnessSession[]>('/sessions');
   }
