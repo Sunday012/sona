@@ -62,7 +62,39 @@ const onboardingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/onboarding',
   beforeLoad: tryRestoreSession,
-  component: lazyRouteComponent(() => import('./pages/onboarding'), 'OnboardingPage'),
+  component: lazyRouteComponent(() => import('./pages/entry-choice'), 'EntryChoicePage'),
+});
+const seekHelpRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/seek-help',
+  component: lazyRouteComponent(() => import('./pages/seek-help'), 'SeekHelpPage'),
+});
+const exploreRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/explore',
+  component: lazyRouteComponent(() => import('./pages/explore-onboarding'), 'ExploreOnboardingPage'),
+});
+const feedRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/feed',
+  component: lazyRouteComponent(() => import('./pages/feed'), 'FeedPage'),
+});
+const homeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/home',
+  component: lazyRouteComponent(() => import('./pages/home'), 'HomePage'),
+});
+const messagesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/messages',
+  beforeLoad: tryRestoreSession,
+  component: lazyRouteComponent(() => import('./pages/explore-account'), 'MessagesPage'),
+});
+const profileRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/profile',
+  beforeLoad: tryRestoreSession,
+  component: lazyRouteComponent(() => import('./pages/explore-account'), 'ProfilePage'),
 });
 const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -84,6 +116,12 @@ const router = createRouter({
     verifyEmailRoute,
     resetPasswordRoute,
     onboardingRoute,
+    seekHelpRoute,
+    exploreRoute,
+    feedRoute,
+    homeRoute,
+    messagesRoute,
+    profileRoute,
     dashboardRoute,
     supportRoute,
   ]),

@@ -72,6 +72,19 @@ export interface PatientProfile {
   createdAt?: string;
 }
 
+export interface DirectChatSummary {
+  id: string;
+  createdAt: string;
+  patientAlias: string;
+  professional: { id: string; displayName: string; specialty: string };
+}
+
+export interface DirectChatTranscript {
+  messages: Array<{ id: string; sender: 'PATIENT' | 'THERAPIST'; text: string; sentAt: string }>;
+  nextCursor: string | null;
+  hasMore: boolean;
+}
+
 export interface WellnessSession {
   id: string;
   type: 'IMMEDIATE' | 'SCHEDULED';
