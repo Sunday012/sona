@@ -42,9 +42,8 @@ function ConversationList() {
 
   if (chats.isPending) return <p role="status">Loading conversations…</p>;
   if (chats.isError) return <p role="alert">Conversations are temporarily unavailable.</p>;
-  if (!chats.data.length) return <p>No messages yet.</p>;
-
   const chat = chats.data.find(({ id }) => id === selected) ?? chats.data[0];
+  if (!chat) return <p>No messages yet.</p>;
 
   return (
     <>
