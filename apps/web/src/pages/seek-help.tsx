@@ -1,5 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
@@ -220,38 +221,34 @@ export function SeekHelpPage() {
       <div className="explore-shell">
         <main className="explore-phone">
           <div className="app-topbar" style={{ paddingTop: 20 }}>
-            <Link to="/" className="logo" aria-label="Sona home">
-              <span className="logo-symbol" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
+            <Link to="/" className="logo" aria-label="Sona home" style={{ gap: 8, fontSize: 20 }}>
+              <img src={sonaHourglass} alt="" style={{ width: 24, height: 24 }} />
               <span>Sona</span>
             </Link>
             <span className="eligible-badge">
-              <Icon name="shield" width={12} height={12} /> Private &amp; Encrypted
+              <Icon name="check" width={12} height={12} /> Account Ready
             </span>
           </div>
 
           <div className="step-content" style={{ textAlign: 'center', paddingTop: 24 }}>
             <div
               style={{
-                width: 56,
-                height: 56,
+                width: 68,
+                height: 68,
                 borderRadius: 999,
-                background: '#e6f2ee',
-                color: '#153f36',
+                background: '#ffffff',
+                boxShadow: '0 8px 24px rgba(21, 63, 54, 0.1)',
                 display: 'grid',
                 placeItems: 'center',
-                margin: '0 auto 16px',
+                margin: '0 auto 18px',
               }}
             >
-              <Icon name="check" width={26} height={26} />
+              <img src={sonaHourglass} alt="Sona" style={{ width: 34, height: 34 }} />
             </div>
 
             <h1 className="explore-heading">You&apos;re all set.</h1>
             <p className="explore-subtitle">
-              Your anonymous Sona profile is ready. Save your ID below to sign back in anytime.
+              We matched 6 verified professionals who fit your preferences and availability.
             </p>
 
             <div
@@ -273,11 +270,14 @@ export function SeekHelpPage() {
                   fontSize: 28,
                   fontWeight: 700,
                   letterSpacing: '0.04em',
-                  margin: '8px 0 14px',
+                  margin: '8px 0 8px',
                 }}
               >
                 {sonaId}
               </div>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.78)', margin: '0 0 14px', lineHeight: 1.4 }}>
+                Save this ID somewhere safe — this is all anyone on Sona ever sees.
+              </p>
               <button
                 type="button"
                 onClick={() => void copyId()}
@@ -294,19 +294,61 @@ export function SeekHelpPage() {
               </button>
             </div>
 
-            <div className="explore-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left' }}>
-              <div>
-                <div className="explore-eyebrow" style={{ marginBottom: 4 }}>
-                  MATCHING COMPLETE
+            <div
+              className="explore-card"
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', gap: 12 }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center' }} aria-hidden="true">
+                  <div
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 999,
+                      background: '#dfe9df',
+                      border: '2px solid #ffffff',
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontSize: 11,
+                      fontWeight: 700,
+                    }}
+                  >
+                    DA
+                  </div>
+                  <div
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 999,
+                      background: '#f5e6dc',
+                      border: '2px solid #ffffff',
+                      marginLeft: -10,
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontSize: 11,
+                      fontWeight: 700,
+                    }}
+                  >
+                    DC
+                  </div>
                 </div>
-                <div style={{ fontWeight: 700, fontSize: 16 }}>3 Verified Matches Ready</div>
-                <div style={{ fontSize: 12.5, color: '#526962', marginTop: 2 }}>
-                  Matched to your language, preferences &amp; concerns.
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 15 }}>6 Verified Matches Ready</div>
+                  <div style={{ fontSize: 12, color: '#526962', marginTop: 2 }}>
+                    {country} · {languages[0] ?? 'English'} · {availability[0] ?? 'Evening'} slots
+                  </div>
                 </div>
               </div>
-              <span className="entry-card-arrow" style={{ background: '#e6f2ee', color: '#153f36' }} aria-hidden="true">
-                <Icon name="arrow" width={16} height={16} />
-              </span>
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: 999,
+                  background: '#1d6f5a',
+                  flexShrink: 0,
+                }}
+                aria-hidden="true"
+              />
             </div>
           </div>
 
