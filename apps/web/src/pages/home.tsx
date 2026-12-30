@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -25,11 +26,13 @@ export function HomePage() {
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <button type="button" className="icon-circle-btn" aria-label="Search">
-              🔍
+              <Icon name="search" width={16} height={16} />
             </button>
-            <span className="entry-lang-pill">🌐 EN</span>
+            <span className="entry-lang-pill">
+              <Icon name="globe" width={14} height={14} /> EN
+            </span>
             <button type="button" className="icon-circle-btn" aria-label="Notifications">
-              🔔
+              <Icon name="bell" width={16} height={16} />
             </button>
           </div>
         </header>
@@ -68,7 +71,7 @@ export function HomePage() {
           <div className="grid-2" style={{ gap: 12, marginBottom: 16 }}>
             <div className="explore-card" style={{ marginBottom: 0, padding: 12 }}>
               <span className="eligible-badge" style={{ marginBottom: 8 }}>
-                ✓ Verified
+                <Icon name="shield" width={12} height={12} /> Verified
               </span>
               {/* Placeholder specialist portrait */}
               <div
@@ -90,14 +93,14 @@ export function HomePage() {
                   <div style={{ fontSize: 11, color: '#5b756d' }}>Psychologist</div>
                 </div>
                 <span className="entry-card-arrow" style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}>
-                  →
+                  <Icon name="arrow" width={14} height={14} />
                 </span>
               </div>
             </div>
 
             <div className="explore-card" style={{ marginBottom: 0, padding: 12 }}>
               <span className="eligible-badge" style={{ marginBottom: 8 }}>
-                ✓ Verified
+                <Icon name="shield" width={12} height={12} /> Verified
               </span>
               {/* Placeholder specialist portrait */}
               <div
@@ -119,7 +122,7 @@ export function HomePage() {
                   <div style={{ fontSize: 11, color: '#5b756d' }}>General GP</div>
                 </div>
                 <span className="entry-card-arrow" style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}>
-                  →
+                  <Icon name="arrow" width={14} height={14} />
                 </span>
               </div>
             </div>
@@ -134,7 +137,7 @@ export function HomePage() {
               <p className="entry-card-desc">Access free care &amp; relief for free.</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
-              →
+              <Icon name="arrow" width={16} height={16} />
             </span>
           </div>
         </div>

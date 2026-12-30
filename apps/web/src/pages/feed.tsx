@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -11,18 +12,18 @@ export function FloatingNav({ active }: { active: 'home' | 'feed' }) {
   return (
     <nav className="floating-nav" aria-label="Primary">
       <Link to="/home" className={`floating-nav-item ${active === 'home' ? 'floating-nav-item--active' : ''}`}>
-        <span>🏠</span>
+        <Icon name="home" width={16} height={16} />
         <span>Home</span>
       </Link>
       <Link to="/feed" className={`floating-nav-item ${active === 'feed' ? 'floating-nav-item--active' : ''}`}>
-        <span>📰</span>
+        <Icon name="feed" width={16} height={16} />
         <span>Feed</span>
       </Link>
       <button type="button" className="floating-nav-item" aria-label="Messages">
-        <span>💬</span>
+        <Icon name="message" width={16} height={16} />
       </button>
       <button type="button" className="floating-nav-item" aria-label="Profile">
-        <span>👤</span>
+        <Icon name="user" width={16} height={16} />
       </button>
     </nav>
   );
@@ -50,9 +51,11 @@ export function FeedPage() {
               onClick={() => setShowSearch((v) => !v)}
               aria-label="Search feed"
             >
-              🔍
+              <Icon name="search" width={16} height={16} />
             </button>
-            <span className="entry-lang-pill">🌐 EN</span>
+            <span className="entry-lang-pill">
+              <Icon name="globe" width={14} height={14} /> EN
+            </span>
           </div>
         </header>
 
@@ -127,13 +130,20 @@ export function FeedPage() {
                 <span style={{ background: 'rgba(0,0,0,0.45)', padding: '3px 8px', borderRadius: 999 }}>01:12</span>
               </div>
               <button type="button" className="play-circle" aria-label="Play video">
-                ▶
+                <Icon name="play" width={18} height={18} />
               </button>
               <div style={{ fontWeight: 700, fontSize: 14 }}>60s Box Breathing Walkthrough</div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: '#5b756d' }}>
-              <span>♡ 142 · 💬 19</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Icon name="heart" width={14} height={14} /> 142
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <Icon name="message" width={14} height={14} /> 19
+                </span>
+              </span>
               <span className="eligible-badge">Anxiety · Stress</span>
             </div>
           </article>
@@ -191,7 +201,7 @@ export function FeedPage() {
                 </div>
               </div>
               <span className="entry-card-arrow" style={{ background: '#153f36', color: '#fff' }} aria-hidden="true">
-                →
+                <Icon name="arrow" width={16} height={16} />
               </span>
             </div>
           </article>

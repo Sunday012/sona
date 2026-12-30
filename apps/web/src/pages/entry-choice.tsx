@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -35,7 +36,7 @@ export function EntryChoicePage() {
               <span>Sona</span>
             </Link>
             <button type="button" className="entry-lang-pill" onClick={cycleLang} aria-label="Change language">
-              <span aria-hidden="true">🌐</span>
+              <Icon name="globe" width={14} height={14} />
               <span>{lang}</span>
             </button>
           </div>
@@ -53,7 +54,7 @@ export function EntryChoicePage() {
               <p className="entry-card-desc">Take a quick assessment and get matched to a licensed therapist.</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
-              →
+              <Icon name="arrow" width={16} height={16} />
             </span>
           </Link>
 
@@ -64,12 +65,15 @@ export function EntryChoicePage() {
               <p className="entry-card-desc">Browse the feed, create your account &amp; jump into the app.</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
-              →
+              <Icon name="arrow" width={16} height={16} />
             </span>
           </Link>
 
           <div className="entry-footer">
-            Are you a mental health professional? <Link to="/sign-in">Volunteer on Sona →</Link>
+            Are you a mental health professional?{' '}
+            <Link to="/sign-in" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+              Volunteer on Sona <Icon name="arrow" width={13} height={13} />
+            </Link>
           </div>
         </div>
       </main>
@@ -84,7 +88,7 @@ export function SeekHelpPlaceholderPage() {
         <div className="step-header">
           <div className="step-nav-row">
             <Link to="/onboarding" className="step-back-btn" aria-label="Back to entry choice">
-              ←
+              <Icon name="arrow-left" width={16} height={16} />
             </Link>
             <span className="step-counter">Seek proper help</span>
             <span style={{ width: 36 }} />
@@ -98,7 +102,7 @@ export function SeekHelpPlaceholderPage() {
             enter&rdquo; to try the new onboarding and feed.
           </p>
           <Link to="/explore" className="primary-pill-btn" style={{ textDecoration: 'none', marginTop: 20 }}>
-            Try Just explore &amp; enter →
+            Try Just explore &amp; enter <Icon name="arrow" width={16} height={16} />
           </Link>
         </div>
       </main>

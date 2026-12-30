@@ -1,5 +1,6 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -137,7 +138,7 @@ export function ExploreOnboardingPage() {
         <header className="step-header">
           <div className="step-nav-row">
             <button type="button" className="step-back-btn" onClick={handleBack} aria-label="Go back">
-              ←
+              <Icon name="arrow-left" width={16} height={16} />
             </button>
             <span className="step-counter">Explore Setup · {step} of 5</span>
             <span style={{ width: 36 }} />
@@ -165,7 +166,7 @@ export function ExploreOnboardingPage() {
                         className={`chip-btn ${selected ? 'chip-btn--selected' : ''}`}
                         onClick={() => toggleMulti(topics, setTopics, topic)}
                       >
-                        {selected && <span aria-hidden="true">✓</span>}
+                        {selected && <Icon name="check" width={14} height={14} />}
                         <span>{topic}</span>
                       </button>
                     );
@@ -191,7 +192,13 @@ export function ExploreOnboardingPage() {
                       className={`choice-pill ${ageGroup === group ? 'choice-pill--selected' : ''}`}
                       onClick={() => setAgeGroup(group)}
                     >
-                      {ageGroup === group ? `✓ ${group}` : group}
+                      {ageGroup === group ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <Icon name="check" width={13} height={13} /> {group}
+                        </span>
+                      ) : (
+                        group
+                      )}
                     </button>
                   ))}
                 </div>
@@ -206,7 +213,11 @@ export function ExploreOnboardingPage() {
                       onChange={(e) => setDob(e.target.value)}
                       aria-label="Date of birth"
                     />
-                    {isDob18Plus && !isUnder18 && <span className="eligible-badge">✓ Eligible</span>}
+                    {isDob18Plus && !isUnder18 && (
+                      <span className="eligible-badge">
+                        <Icon name="check" width={12} height={12} /> Eligible
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -228,7 +239,13 @@ export function ExploreOnboardingPage() {
                       className={`choice-pill ${gender === g ? 'choice-pill--selected' : ''}`}
                       onClick={() => setGender(g)}
                     >
-                      {gender === g ? `✓ ${g}` : g}
+                      {gender === g ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <Icon name="check" width={13} height={13} /> {g}
+                        </span>
+                      ) : (
+                        g
+                      )}
                     </button>
                   ))}
                 </div>
@@ -247,7 +264,9 @@ export function ExploreOnboardingPage() {
               <div className="explore-card">
                 <span className="explore-field-label">WHERE ARE YOU CURRENTLY LOCATED?</span>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontWeight: 700, fontSize: 15 }}>📍 {country}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 15 }}>
+                    <Icon name="pin" width={16} height={16} /> {country}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setChangingCountry((v) => !v)}
@@ -295,7 +314,7 @@ export function ExploreOnboardingPage() {
                     >
                       <span>{lang}</span>
                       <span className={`radio-dot ${selected ? 'radio-dot--selected' : ''}`}>
-                        {selected && <span style={{ fontSize: 11 }}>✓</span>}
+                        {selected && <Icon name="check" width={12} height={12} />}
                       </span>
                     </button>
                   );
@@ -352,7 +371,7 @@ export function ExploreOnboardingPage() {
                     >
                       <span>{pref}</span>
                       <span className={`radio-dot ${selected ? 'radio-dot--selected' : ''}`}>
-                        {selected && <span style={{ fontSize: 11 }}>✓</span>}
+                        {selected && <Icon name="check" width={12} height={12} />}
                       </span>
                     </button>
                   );
@@ -436,8 +455,12 @@ export function ExploreOnboardingPage() {
                 )}
               </div>
 
-              <div className="explore-card" style={{ background: '#f2f8f5', fontSize: 12, color: '#3b584f' }}>
-                🔒 Your anonymous Sona ID will be generated automatically so you stay private.
+              <div
+                className="explore-card"
+                style={{ background: '#f2f8f5', fontSize: 12, color: '#3b584f', display: 'flex', alignItems: 'center', gap: 8 }}
+              >
+                <Icon name="lock" width={15} height={15} style={{ flexShrink: 0 }} />
+                <span>Your anonymous Sona ID will be generated automatically so you stay private.</span>
               </div>
             </section>
           )}
@@ -451,7 +474,8 @@ export function ExploreOnboardingPage() {
 
         <div className="step-bottom-bar">
           <button type="button" className="primary-pill-btn" disabled={!canContinue} onClick={handleContinue}>
-            {step === 5 ? 'Create Account & Go to Feed →' : 'Continue →'}
+            <span>{step === 5 ? 'Create Account & Go to Feed' : 'Continue'}</span>
+            <Icon name="arrow" width={16} height={16} />
           </button>
           {step === 5 && (
             <p style={{ textAlign: 'center', fontSize: 12, color: '#5b756d', margin: '10px 0 0' }}>
