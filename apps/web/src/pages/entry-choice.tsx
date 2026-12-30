@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import { Icon } from '../components/icons';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
@@ -17,27 +18,22 @@ export function EntryChoicePage() {
     <div className="explore-shell">
       <main className="explore-phone">
         <div className="entry-hero">
-          {/* Placeholder for hero photo: replace with real lifestyle image */}
-          <div className="entry-hero-placeholder" aria-hidden="true">
-            <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
-              <circle cx="80" cy="60" r="34" fill="#153F36" fillOpacity="0.18" />
-              <path d="M30 140c0-28 22-48 50-48s50 20 50 48" fill="#153F36" fillOpacity="0.14" />
-            </svg>
-          </div>
+          <img
+            src="/images/sona-hero-v2.png"
+            alt=""
+            className="entry-hero-img"
+            aria-hidden="true"
+          />
           <div className="entry-hero-fade" />
 
           <div className="entry-topbar">
-            <Link to="/" className="logo" aria-label="Sona home">
-              <span className="logo-symbol" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
+            <Link to="/" className="entry-lang-pill" aria-label="Sona home" style={{ textDecoration: 'none', fontWeight: 700, fontSize: 15 }}>
+              <img src={sonaHourglass} alt="" style={{ width: 20, height: 20 }} />
               <span>Sona</span>
             </Link>
             <button type="button" className="entry-lang-pill" onClick={cycleLang} aria-label="Change language">
               <Icon name="globe" width={14} height={14} />
-              <span>{lang}</span>
+              <span>{lang} · NG</span>
             </button>
           </div>
         </div>
@@ -51,7 +47,7 @@ export function EntryChoicePage() {
             <div>
               <div className="entry-card-badge">FULL GUIDED MATCH</div>
               <h2 className="entry-card-title">Seek proper help</h2>
-              <p className="entry-card-desc">Take a quick assessment and get matched to a licensed therapist.</p>
+              <p className="entry-card-desc">Full onboarding including background &amp; story to match your pro</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
               <Icon name="arrow" width={16} height={16} />
@@ -60,9 +56,11 @@ export function EntryChoicePage() {
 
           <Link to="/explore" className="entry-card entry-card--light">
             <div>
-              <div className="entry-card-badge">EXPLORE SETUP · 5 MINS</div>
+              <div className="entry-card-badge" style={{ color: '#c8643c', opacity: 1 }}>
+                QUICK SETUP · ENTER FEED
+              </div>
               <h2 className="entry-card-title">Just explore &amp; enter</h2>
-              <p className="entry-card-desc">Browse the feed, create your account &amp; jump into the app.</p>
+              <p className="entry-card-desc">Quick basics, create your account &amp; jump into the Feed</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
               <Icon name="arrow" width={16} height={16} />
@@ -70,7 +68,7 @@ export function EntryChoicePage() {
           </Link>
 
           <div className="entry-footer">
-            Are you a mental health professional?{' '}
+            Doctor, nurse or therapist?{' '}
             <Link to="/sign-in" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
               Volunteer on Sona <Icon name="arrow" width={13} height={13} />
             </Link>
