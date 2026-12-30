@@ -67,7 +67,7 @@ const onboardingRoute = createRoute({
 const seekHelpRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/seek-help',
-  component: lazyRouteComponent(() => import('./pages/entry-choice'), 'SeekHelpPlaceholderPage'),
+  component: lazyRouteComponent(() => import('./pages/seek-help'), 'SeekHelpPage'),
 });
 const exploreRoute = createRoute({
   getParentRoute: () => rootRoute,
