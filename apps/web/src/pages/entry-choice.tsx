@@ -18,20 +18,25 @@ export function EntryChoicePage() {
     <div className="explore-shell">
       <main className="explore-phone">
         <div className="entry-hero">
-          <img
-            src="/images/sona-hero-v2.png"
-            alt=""
-            className="entry-hero-img"
-            aria-hidden="true"
-          />
+          <img src="/images/sona-hero-v2.png" alt="" className="entry-hero-img" aria-hidden="true" />
           <div className="entry-hero-fade" />
 
           <div className="entry-topbar">
-            <Link to="/" className="entry-lang-pill" aria-label="Sona home" style={{ textDecoration: 'none', fontWeight: 700, fontSize: 15 }}>
+            <Link
+              to="/"
+              className="entry-lang-pill"
+              aria-label="Sona home"
+              style={{ textDecoration: 'none', fontWeight: 700, fontSize: 15 }}
+            >
               <img src={sonaHourglass} alt="" style={{ width: 20, height: 20 }} />
               <span>Sona</span>
             </Link>
-            <button type="button" className="entry-lang-pill" onClick={cycleLang} aria-label="Change language">
+            <button
+              type="button"
+              className="entry-lang-pill"
+              onClick={cycleLang}
+              aria-label="Change language"
+            >
               <Icon name="globe" width={14} height={14} />
               <span>{lang} · NG</span>
             </button>
@@ -47,10 +52,12 @@ export function EntryChoicePage() {
             <div>
               <div className="entry-card-badge">FULL GUIDED MATCH</div>
               <h2 className="entry-card-title">Seek proper help</h2>
-              <p className="entry-card-desc">Full onboarding including background &amp; story to match your pro</p>
+              <p className="entry-card-desc">
+                Full onboarding including background &amp; story to match your pro
+              </p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
-              <Icon name="arrow" width={16} height={16} />
+              <Icon name="arrow-up-right" width={15} height={15} />
             </span>
           </Link>
 
@@ -63,7 +70,7 @@ export function EntryChoicePage() {
               <p className="entry-card-desc">Quick basics, create your account &amp; jump into the Feed</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
-              <Icon name="arrow" width={16} height={16} />
+              <Icon name="arrow-up-right" width={15} height={15} />
             </span>
           </Link>
 
@@ -96,8 +103,8 @@ export function SeekHelpPlaceholderPage() {
           <p className="explore-eyebrow">COMING SOON</p>
           <h1 className="explore-heading">Guided therapist matching</h1>
           <p className="explore-subtitle">
-            This guided intake flow is a placeholder route. You can go back and choose &ldquo;Just explore &amp;
-            enter&rdquo; to try the new onboarding and feed.
+            This guided intake flow is a placeholder route. You can go back and choose &ldquo;Just explore
+            &amp; enter&rdquo; to try the new onboarding and feed.
           </p>
           <Link to="/explore" className="primary-pill-btn" style={{ textDecoration: 'none', marginTop: 20 }}>
             Try Just explore &amp; enter <Icon name="arrow" width={16} height={16} />

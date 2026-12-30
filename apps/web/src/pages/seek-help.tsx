@@ -102,7 +102,9 @@ function getPasswordStrength(pw: string): { label: string; color: string; width:
 function generateSonaId(): string {
   const digits = Math.floor(1000 + Math.random() * 9000);
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const suffix = letters[Math.floor(Math.random() * letters.length)]! + letters[Math.floor(Math.random() * letters.length)]!;
+  const suffix =
+    letters[Math.floor(Math.random() * letters.length)]! +
+    letters[Math.floor(Math.random() * letters.length)]!;
   return `SN-${digits}-${suffix}`;
 }
 
@@ -200,7 +202,10 @@ export function SeekHelpPage() {
       setStep((s) => s + 1);
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
-      sessionStorage.setItem('sona_seek_help_user', JSON.stringify({ sonaId, email, country, topics, languages }));
+      sessionStorage.setItem(
+        'sona_seek_help_user',
+        JSON.stringify({ sonaId, email, country, topics, languages }),
+      );
       setCompleted(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -275,7 +280,9 @@ export function SeekHelpPage() {
               >
                 {sonaId}
               </div>
-              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.78)', margin: '0 0 14px', lineHeight: 1.4 }}>
+              <p
+                style={{ fontSize: 12, color: 'rgba(255,255,255,0.78)', margin: '0 0 14px', lineHeight: 1.4 }}
+              >
                 Save this ID somewhere safe — this is all anyone on Sona ever sees.
               </p>
               <button
@@ -296,7 +303,13 @@ export function SeekHelpPage() {
 
             <div
               className="explore-card"
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', gap: 12 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                textAlign: 'left',
+                gap: 12,
+              }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center' }} aria-hidden="true">
@@ -393,7 +406,13 @@ export function SeekHelpPage() {
               <span style={{ width: 36 }} />
             )}
           </div>
-          <div className="step-progress-track" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={17}>
+          <div
+            className="step-progress-track"
+            role="progressbar"
+            aria-valuenow={step}
+            aria-valuemin={1}
+            aria-valuemax={17}
+          >
             <div className="step-progress-fill" style={{ width: `${(step / 17) * 100}%` }} />
           </div>
         </header>
@@ -401,9 +420,11 @@ export function SeekHelpPage() {
         <div className="step-content">
           {step === 1 && (
             <section>
-              <p className="explore-eyebrow">AREAS OF SUPPORT</p>
+              <p className="explore-eyebrow">AGE &amp; ELIGIBILITY · 1</p>
               <h1 className="explore-heading">What has brought you to Sona?</h1>
-              <p className="explore-subtitle">Select all that apply so we can match you with the right care.</p>
+              <p className="explore-subtitle">
+                Select all that apply so we can match you with the right care.
+              </p>
               <div className="explore-card">
                 <div className="chip-grid">
                   {TOPICS.map((t) => {
@@ -427,7 +448,7 @@ export function SeekHelpPage() {
 
           {step === 2 && (
             <section>
-              <p className="explore-eyebrow">AGE GROUP</p>
+              <p className="explore-eyebrow">AGE &amp; ELIGIBILITY · 2</p>
               <h1 className="explore-heading">What is your age group?</h1>
               <p className="explore-subtitle">This helps us confirm eligibility and tailor your support.</p>
               <div className="explore-card">
@@ -446,8 +467,8 @@ export function SeekHelpPage() {
                 ))}
                 {ageGroup === 'Under 18' && (
                   <div className="error-banner" role="alert">
-                    Sona&apos;s guided professional matching is currently for adults 18+. Youth support resources are
-                    coming soon.
+                    Sona&apos;s guided professional matching is currently for adults 18+. Youth support
+                    resources are coming soon.
                   </div>
                 )}
               </div>
@@ -456,7 +477,7 @@ export function SeekHelpPage() {
 
           {step === 3 && (
             <section>
-              <p className="explore-eyebrow">ELIGIBILITY</p>
+              <p className="explore-eyebrow">AGE &amp; ELIGIBILITY · 3</p>
               <h1 className="explore-heading">To verify your eligibility</h1>
               <p className="explore-subtitle">Please enter your date of birth. Your age stays private.</p>
               <div className="explore-card">
@@ -486,7 +507,7 @@ export function SeekHelpPage() {
 
           {step === 4 && (
             <section>
-              <p className="explore-eyebrow">IDENTITY</p>
+              <p className="explore-eyebrow">PERSONAL BACKGROUND · 1</p>
               <h1 className="explore-heading">How do you identify?</h1>
               <p className="explore-subtitle">Share what feels most accurate for you.</p>
               <div className="explore-card">
@@ -509,7 +530,7 @@ export function SeekHelpPage() {
 
           {step === 5 && (
             <section>
-              <p className="explore-eyebrow">BACKGROUND</p>
+              <p className="explore-eyebrow">PERSONAL BACKGROUND · 2</p>
               <h1 className="explore-heading">What best describes your relationship status?</h1>
               <p className="explore-subtitle">This gives your professional helpful context.</p>
               <div className="explore-card">
@@ -532,7 +553,7 @@ export function SeekHelpPage() {
 
           {step === 6 && (
             <section>
-              <p className="explore-eyebrow">BELIEFS</p>
+              <p className="explore-eyebrow">PERSONAL BACKGROUND · 3</p>
               <h1 className="explore-heading">Which of these best describes your religious beliefs?</h1>
               <p className="explore-subtitle">We use this only if you&apos;d like faith-aligned care.</p>
               <div className="explore-card">
@@ -555,9 +576,11 @@ export function SeekHelpPage() {
 
           {step === 7 && (
             <section>
-              <p className="explore-eyebrow">CARE ALIGNMENT</p>
+              <p className="explore-eyebrow">PERSONAL BACKGROUND · 4</p>
               <h1 className="explore-heading">How important is your religion to the professional?</h1>
-              <p className="explore-subtitle">Choose how closely your professional&apos;s background should align.</p>
+              <p className="explore-subtitle">
+                Choose how closely your professional&apos;s background should align.
+              </p>
               <div className="explore-card">
                 {RELIGION_IMPORTANCE.map((item) => {
                   const selected = religionImportance === item.label;
@@ -570,7 +593,9 @@ export function SeekHelpPage() {
                     >
                       <div>
                         <div>{item.label}</div>
-                        <div style={{ fontSize: 12, fontWeight: 400, color: '#5b756d', marginTop: 2 }}>{item.desc}</div>
+                        <div style={{ fontSize: 12, fontWeight: 400, color: '#5b756d', marginTop: 2 }}>
+                          {item.desc}
+                        </div>
                       </div>
                       <span className={`radio-dot ${selected ? 'radio-dot--selected' : ''}`}>
                         {selected && <Icon name="check" width={12} height={12} />}
@@ -584,13 +609,23 @@ export function SeekHelpPage() {
 
           {step === 8 && (
             <section>
-              <p className="explore-eyebrow">LOCATION</p>
+              <p className="explore-eyebrow">SUPPORT · 1</p>
               <h1 className="explore-heading">Where are you currently located?</h1>
-              <p className="explore-subtitle">We&apos;ll match you with professionals licensed in your region.</p>
+              <p className="explore-subtitle">
+                We&apos;ll match you with professionals licensed in your region.
+              </p>
               <div className="explore-card">
                 <span className="explore-field-label">COUNTRY</span>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 15 }}>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      fontWeight: 700,
+                      fontSize: 15,
+                    }}
+                  >
                     <Icon name="pin" width={16} height={16} /> {country}
                   </span>
                   <button
@@ -631,9 +666,11 @@ export function SeekHelpPage() {
 
           {step === 9 && (
             <section>
-              <p className="explore-eyebrow">LANGUAGE</p>
+              <p className="explore-eyebrow">SUPPORT · 2</p>
               <h1 className="explore-heading">What language do you speak?</h1>
-              <p className="explore-subtitle">Select all languages you&apos;re comfortable speaking in sessions.</p>
+              <p className="explore-subtitle">
+                Select all languages you&apos;re comfortable speaking in sessions.
+              </p>
               <div className="explore-card">
                 {LANGUAGES.map((lang) => {
                   const selected = languages.includes(lang);
@@ -657,8 +694,10 @@ export function SeekHelpPage() {
 
           {step === 10 && (
             <section>
-              <p className="explore-eyebrow">PROFESSIONAL PREFERENCE</p>
-              <h1 className="explore-heading">Preference for the professional you&apos;d like to speak with?</h1>
+              <p className="explore-eyebrow">SUPPORT · 3</p>
+              <h1 className="explore-heading">
+                Do you have a preference for the professional you&apos;d like to speak with?
+              </h1>
               <p className="explore-subtitle">Let us know if you have a gender preference.</p>
               <div className="explore-card">
                 {PRO_GENDER_PREFS.map((p) => (
@@ -680,7 +719,7 @@ export function SeekHelpPage() {
 
           {step === 11 && (
             <section>
-              <p className="explore-eyebrow">FORMAT</p>
+              <p className="explore-eyebrow">SUPPORT · 4</p>
               <h1 className="explore-heading">How do you prefer to receive support?</h1>
               <p className="explore-subtitle">Choose your preferred session format, or skip for now.</p>
               <div className="explore-card">
@@ -703,7 +742,7 @@ export function SeekHelpPage() {
 
           {step === 12 && (
             <section>
-              <p className="explore-eyebrow">SESSION STYLE</p>
+              <p className="explore-eyebrow">SUPPORT · 5</p>
               <h1 className="explore-heading">How do you prefer your sessions?</h1>
               <p className="explore-subtitle">Select whether you&apos;d like faith-based or secular care.</p>
               <div className="explore-card">
@@ -726,8 +765,8 @@ export function SeekHelpPage() {
 
           {step === 13 && (
             <section>
-              <p className="explore-eyebrow">SCHEDULING</p>
-              <h1 className="explore-heading">When will you generally be available?</h1>
+              <p className="explore-eyebrow">SUPPORT · 6</p>
+              <h1 className="explore-heading">When will you generally be available for sessions?</h1>
               <p className="explore-subtitle">Select all times that work for you.</p>
               <div className="explore-card">
                 <div className="chip-grid">
@@ -752,7 +791,7 @@ export function SeekHelpPage() {
 
           {step === 14 && (
             <section>
-              <p className="explore-eyebrow">TIMELINE</p>
+              <p className="explore-eyebrow">EXPERIENCE &amp; LOCATION · 1</p>
               <h1 className="explore-heading">How long have you been experiencing these concerns?</h1>
               <p className="explore-subtitle">An estimate helps your professional prepare.</p>
               <div className="explore-card">
@@ -775,7 +814,7 @@ export function SeekHelpPage() {
 
           {step === 15 && (
             <section>
-              <p className="explore-eyebrow">EXPERIENCE</p>
+              <p className="explore-eyebrow">EXPERIENCE &amp; LOCATION · 2</p>
               <h1 className="explore-heading">Who have you spoken with?</h1>
               <p className="explore-subtitle">Have you spoken with a therapist or counsellor before?</p>
               <div className="explore-card">
@@ -798,9 +837,11 @@ export function SeekHelpPage() {
 
           {step === 16 && (
             <section>
-              <p className="explore-eyebrow">YOUR STORY</p>
-              <h1 className="explore-heading">Say it in your own words</h1>
-              <p className="explore-subtitle">Optional — share anything else you&apos;d like your professional to know.</p>
+              <p className="explore-eyebrow">EXPERIENCE &amp; LOCATION · 3</p>
+              <h1 className="explore-heading">Say it in your own words.</h1>
+              <p className="explore-subtitle">
+                Optional — share anything else you&apos;d like your professional to know.
+              </p>
               <div className="explore-card">
                 <textarea
                   rows={5}
@@ -816,9 +857,11 @@ export function SeekHelpPage() {
 
           {step === 17 && (
             <section>
-              <p className="explore-eyebrow">CREATE ACCOUNT</p>
+              <p className="explore-eyebrow">EXPERIENCE &amp; LOCATION · 4</p>
               <h1 className="explore-heading">Your email &amp; phone</h1>
-              <p className="explore-subtitle">Create your account — we&apos;ll generate your anonymous Sona ID.</p>
+              <p className="explore-subtitle">
+                Create your account — we&apos;ll generate your anonymous Sona ID.
+              </p>
 
               <div className="explore-card">
                 <label className="explore-field-label" htmlFor="seek-email">
@@ -882,14 +925,23 @@ export function SeekHelpPage() {
                     <div style={{ height: 4, background: '#edf2ef', borderRadius: 999, overflow: 'hidden' }}>
                       <div style={{ height: '100%', width: strength.width, background: strength.color }} />
                     </div>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: strength.color }}>{strength.label}</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: strength.color }}>
+                      {strength.label}
+                    </span>
                   </div>
                 )}
               </div>
 
               <div
                 className="explore-card"
-                style={{ background: '#f2f8f5', fontSize: 12, color: '#3b584f', display: 'flex', alignItems: 'center', gap: 8 }}
+                style={{
+                  background: '#f2f8f5',
+                  fontSize: 12,
+                  color: '#3b584f',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
               >
                 <Icon name="lock" width={15} height={15} style={{ flexShrink: 0 }} />
                 <span>Your anonymous Sona ID will be generated automatically so you stay private.</span>

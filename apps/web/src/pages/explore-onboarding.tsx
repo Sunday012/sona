@@ -1,6 +1,7 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Icon } from '../components/icons';
+import nigeriaFlag from '../assets/onboarding/nigeria.png';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -27,8 +28,8 @@ const GENDERS = ['Man', 'Woman', 'Non-binary', 'Prefer not to say'] as const;
 const COUNTRIES = ['Nigeria', 'Ghana', 'Kenya', 'United Kingdom', 'United States', 'Other'] as const;
 const LANGUAGES = ['English', 'Igbo', 'Yoruba', 'Hausa', 'Arabic / Another language'] as const;
 const SUPPORT_MODES = [
-  { id: 'Text', sub: 'Chat-based' },
-  { id: 'Audio', sub: 'Voice calls' },
+  { id: 'Text', sub: 'Text-based' },
+  { id: 'Audio', sub: 'Audio calls' },
   { id: 'Video', sub: 'Video calls' },
 ] as const;
 const MODE_EXTRAS = ['Face-to-face, where available', 'No pref'] as const;
@@ -143,7 +144,13 @@ export function ExploreOnboardingPage() {
             <span className="step-counter">Explore Setup · {step} of 5</span>
             <span style={{ width: 36 }} />
           </div>
-          <div className="step-progress-track" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={5}>
+          <div
+            className="step-progress-track"
+            role="progressbar"
+            aria-valuenow={step}
+            aria-valuemin={1}
+            aria-valuemax={5}
+          >
             <div className="step-progress-fill" style={{ width: `${(step / 5) * 100}%` }} />
           </div>
         </header>
@@ -180,7 +187,7 @@ export function ExploreOnboardingPage() {
             <section>
               <p className="explore-eyebrow">STEP 2 · ELIGIBILITY &amp; IDENTITY</p>
               <h1 className="explore-heading">Verify your age &amp; identity</h1>
-              <p className="explore-subtitle">Confirm your eligibility and personalise your Sona experience.</p>
+              <p className="explore-subtitle">Confirms eligibility and helps tailor your Sona experience.</p>
 
               <div className="explore-card">
                 <span className="explore-field-label">AGE GROUP</span>
@@ -223,8 +230,8 @@ export function ExploreOnboardingPage() {
 
                 {isUnder18 && (
                   <div className="error-banner" role="alert">
-                    Sona&apos;s Explore &amp; Feed experience is currently for adults 18+. Youth support resources are
-                    coming soon.
+                    Sona&apos;s Explore &amp; Feed experience is currently for adults 18+. Youth support
+                    resources are coming soon.
                   </div>
                 )}
               </div>
@@ -258,14 +265,27 @@ export function ExploreOnboardingPage() {
               <p className="explore-eyebrow">STEP 3 · LOCATION &amp; LANGUAGE</p>
               <h1 className="explore-heading">Location &amp; language</h1>
               <p className="explore-subtitle">
-                We&apos;ll surface professionals and content in your area and preferred languages.
+                Identifies professionals authorized in your location who speak your language.
               </p>
 
               <div className="explore-card">
                 <span className="explore-field-label">WHERE ARE YOU CURRENTLY LOCATED?</span>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 15 }}>
-                    <Icon name="pin" width={16} height={16} /> {country}
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 6,
+                      fontWeight: 700,
+                      fontSize: 15,
+                    }}
+                  >
+                    {country === 'Nigeria' ? (
+                      <img src={nigeriaFlag} alt="" width={18} height={13} />
+                    ) : (
+                      <Icon name="pin" width={16} height={16} />
+                    )}
+                    {country}
                   </span>
                   <button
                     type="button"
@@ -279,7 +299,7 @@ export function ExploreOnboardingPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    {changingCountry ? 'Done' : 'Change ›'}
+                    {changingCountry ? 'Done' : 'Change ▾'}
                   </button>
                 </div>
                 {changingCountry && (
@@ -327,7 +347,9 @@ export function ExploreOnboardingPage() {
             <section>
               <p className="explore-eyebrow">STEP 4 · SUPPORT &amp; SESSIONS</p>
               <h1 className="explore-heading">Support &amp; session preferences</h1>
-              <p className="explore-subtitle">Let us know how you&apos;d like to receive support when you&apos;re ready.</p>
+              <p className="explore-subtitle">
+                Let us know how you&apos;d like to receive support when you&apos;re ready.
+              </p>
 
               <div className="explore-card">
                 <span className="explore-field-label">HOW DO YOU PREFER TO RECEIVE SUPPORT?</span>
@@ -338,7 +360,13 @@ export function ExploreOnboardingPage() {
                       type="button"
                       className={`mode-card ${supportMode === m.id ? 'mode-card--selected' : ''}`}
                       onClick={() => setSupportMode(m.id)}
+                      aria-pressed={supportMode === m.id}
                     >
+                      <Icon
+                        name={m.id === 'Text' ? 'chat' : m.id === 'Audio' ? 'audio' : 'video'}
+                        width={18}
+                        height={18}
+                      />
                       <span className="mode-card-title">{m.id}</span>
                       <span className="mode-card-sub">{m.sub}</span>
                     </button>
@@ -385,7 +413,7 @@ export function ExploreOnboardingPage() {
               <p className="explore-eyebrow">STEP 5 · CREATE ACCOUNT</p>
               <h1 className="explore-heading">Create your account to enter the Feed</h1>
               <p className="explore-subtitle">
-                You&apos;re all set! Create your account — we&apos;ll generate an anonymous Sona ID.
+                Your email and phone stay private. Everyone else only sees your Sona ID.
               </p>
 
               <div className="explore-card">
@@ -450,17 +478,26 @@ export function ExploreOnboardingPage() {
                     <div style={{ height: 4, background: '#edf2ef', borderRadius: 999, overflow: 'hidden' }}>
                       <div style={{ height: '100%', width: strength.width, background: strength.color }} />
                     </div>
-                    <span style={{ fontSize: 11, fontWeight: 600, color: strength.color }}>{strength.label}</span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: strength.color }}>
+                      {strength.label}
+                    </span>
                   </div>
                 )}
               </div>
 
               <div
                 className="explore-card"
-                style={{ background: '#f2f8f5', fontSize: 12, color: '#3b584f', display: 'flex', alignItems: 'center', gap: 8 }}
+                style={{
+                  background: '#f2f8f5',
+                  fontSize: 12,
+                  color: '#3b584f',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
               >
                 <Icon name="lock" width={15} height={15} style={{ flexShrink: 0 }} />
-                <span>Your anonymous Sona ID will be generated automatically so you stay private.</span>
+                <span>Your anonymous Sona ID is created automatically on sign-up.</span>
               </div>
             </section>
           )}

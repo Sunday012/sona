@@ -3,6 +3,12 @@ import type { SVGProps } from 'react';
 type IconName =
   | 'arrow'
   | 'arrow-left'
+  | 'arrow-up-right'
+  | 'mood-low'
+  | 'mood-heavy'
+  | 'mood-okay'
+  | 'mood-calm'
+  | 'mood-good'
   | 'audio'
   | 'bell'
   | 'calendar'
@@ -31,6 +37,12 @@ export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconN
   const paths: Record<IconName, React.ReactNode> = {
     arrow: <path d="M5 12h14m-5-5 5 5-5 5" />,
     'arrow-left': <path d="M19 12H5m5-5-5 5 5 5" />,
+    'arrow-up-right': <path d="M6 18 18 6M8 6h10v10" />,
+    'mood-low': <path d="M4 10a8 8 0 0 0 16 0" />,
+    'mood-heavy': <path d="M4 12h16" />,
+    'mood-okay': <circle cx="12" cy="12" r="2" fill="currentColor" />,
+    'mood-calm': <path d="M7 12c2.5 4 7.5 4 10 0" />,
+    'mood-good': <path d="M6 10c2.5 6 9.5 6 12 0" />,
     audio: (
       <>
         <path d="M12 3v10.5a3.5 3.5 0 1 1-2-3.15V6l8-2v7.5a3.5 3.5 0 1 1-2-3.15V4.5L12 5.6" />

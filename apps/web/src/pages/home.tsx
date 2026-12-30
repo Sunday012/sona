@@ -1,27 +1,30 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Icon } from '../components/icons';
+import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
 import { FloatingNav } from './feed';
 import './explore.css';
 
-const MOODS = ['Low', 'Heavy', 'Okay', 'Calm', 'Good'] as const;
+const MOODS = [
+  ['Low', 'mood-low'],
+  ['Heavy', 'mood-heavy'],
+  ['Okay', 'mood-okay'],
+  ['Calm', 'mood-calm'],
+  ['Good', 'mood-good'],
+] as const;
 
 export function HomePage() {
-  const [mood, setMood] = useState<(typeof MOODS)[number]>('Calm');
+  const [mood, setMood] = useState<(typeof MOODS)[number][0]>('Calm');
 
   return (
     <div className="explore-shell">
       <main className="explore-phone explore-phone--feed">
         <header className="app-topbar">
-          <Link to="/" className="logo" aria-label="Sona home">
-            <span className="logo-symbol" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
+          <Link to="/" className="home-brand" aria-label="Sona home">
+            <img src={sonaHourglass} alt="" width={20} height={22} />
             <span>Sona</span>
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -31,9 +34,9 @@ export function HomePage() {
             <span className="entry-lang-pill">
               <Icon name="globe" width={14} height={14} /> EN
             </span>
-            <button type="button" className="icon-circle-btn" aria-label="Notifications">
-              <Icon name="bell" width={16} height={16} />
-            </button>
+            <span className="icon-circle-btn home-profile-avatar" aria-label="Sona profile">
+              S
+            </span>
           </div>
         </header>
 
@@ -42,28 +45,42 @@ export function HomePage() {
           <h1 className="explore-heading">Good morning, Daniel!</h1>
 
           <div className="explore-card" style={{ marginTop: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginBottom: 12,
+              }}
+            >
               <span style={{ fontWeight: 700, fontSize: 15 }}>How does today feel?</span>
               <span style={{ fontSize: 11, color: '#5b756d', fontWeight: 600 }}>Private</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
-              {MOODS.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMood(m)}
-                  className={`choice-pill ${mood === m ? 'choice-pill--selected' : ''}`}
-                  style={{ padding: '10px 4px', fontSize: 12 }}
-                >
-                  {m}
+            <div className="mood-row" role="group" aria-label="Select your mood">
+              {MOODS.map(([m, icon]) => (
+                <button key={m} type="button" onClick={() => setMood(m)} aria-pressed={mood === m}>
+                  <span>
+                    <Icon name={icon} width={14} height={14} />
+                  </span>
+                  <small>{m}</small>
                 </button>
               ))}
             </div>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '18px 0 10px' }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              margin: '18px 0 10px',
+            }}
+          >
             <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0 }}>Verified Specialists</h2>
-            <Link to="/feed" style={{ fontSize: 12, fontWeight: 700, color: '#153f36', textDecoration: 'none' }}>
+            <Link
+              to="/feed"
+              style={{ fontSize: 12, fontWeight: 700, color: '#153f36', textDecoration: 'none' }}
+            >
               See all
             </Link>
           </div>
@@ -92,7 +109,10 @@ export function HomePage() {
                   <div style={{ fontWeight: 700, fontSize: 13 }}>Dr. Amara</div>
                   <div style={{ fontSize: 11, color: '#5b756d' }}>Psychologist</div>
                 </div>
-                <span className="entry-card-arrow" style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}>
+                <span
+                  className="entry-card-arrow"
+                  style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}
+                >
                   <Icon name="arrow" width={14} height={14} />
                 </span>
               </div>
@@ -119,9 +139,12 @@ export function HomePage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 13 }}>Dr. Chidi</div>
-                  <div style={{ fontSize: 11, color: '#5b756d' }}>General GP</div>
+                  <div style={{ fontSize: 11, color: '#5b756d' }}>Medical GP</div>
                 </div>
-                <span className="entry-card-arrow" style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}>
+                <span
+                  className="entry-card-arrow"
+                  style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}
+                >
                   <Icon name="arrow" width={14} height={14} />
                 </span>
               </div>
@@ -130,11 +153,11 @@ export function HomePage() {
 
           <div className="entry-card entry-card--dark" style={{ marginBottom: 0 }}>
             <div>
-              <div className="entry-card-badge">SUPPORT &amp; GUIDANCE</div>
+              <div className="entry-card-badge">Support is available now</div>
               <h2 className="entry-card-title" style={{ fontSize: 17 }}>
                 You don&apos;t have to hold it all by yourself.
               </h2>
-              <p className="entry-card-desc">Access free care &amp; relief for free.</p>
+              <p className="entry-card-desc">Private chat, audio or video · Free</p>
             </div>
             <span className="entry-card-arrow" aria-hidden="true">
               <Icon name="arrow" width={16} height={16} />

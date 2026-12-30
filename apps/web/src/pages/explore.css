@@ -82,7 +82,12 @@
 .entry-hero-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(247, 245, 239, 0) 45%, rgba(247, 245, 239, 0.85) 84%, #f7f5ef 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(247, 245, 239, 0) 45%,
+    rgba(247, 245, 239, 0.85) 84%,
+    #f7f5ef 100%
+  );
   pointer-events: none;
 }
 
@@ -134,7 +139,9 @@
   gap: 14px;
   text-decoration: none;
   margin-bottom: 12px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
   cursor: pointer;
   border: none;
   text-align: left;
@@ -197,6 +204,16 @@
 
 .entry-card--light .entry-card-arrow {
   background: #e6f2ee;
+  color: #153f36;
+}
+
+.entry-body .entry-card-arrow {
+  width: 42px;
+  height: 42px;
+}
+
+.entry-body .entry-card--dark .entry-card-arrow {
+  background: #fff;
   color: #153f36;
 }
 
@@ -306,10 +323,54 @@
   transition: all 0.15s ease;
 }
 
-.chip-btn--selected {
+.explore-phone .chip-btn--selected {
   background: #153f36;
   border-color: #153f36;
   color: #ffffff;
+}
+
+.explore-phone .chip-grid .chip-btn:not(.chip-btn--selected) {
+  background: #f2f5f2;
+  border-color: transparent;
+}
+
+.home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-profile-avatar {
+  background: #e6f2ee;
+  border: 0;
+  font-weight: 700;
+}
+
+.explore-phone .mood-row button[aria-pressed='true'] > span {
+  background: #153f36;
+  border-color: #153f36;
+  color: white;
+}
+
+.feed-author-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.feed-verified {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #153f36;
+  color: #fff;
 }
 
 /* 3-col / 2-col grids */
