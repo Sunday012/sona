@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Icon } from '../components/icons';
+import amaraPortrait from '../assets/explore/dr-amara.png';
+import chidiPortrait from '../assets/explore/dr-chidi.png';
 import sonaHourglass from '../assets/onboarding/sona-hourglass-glass.svg';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/hanken-grotesk';
@@ -15,6 +17,11 @@ const MOODS = [
   ['Calm', 'mood-calm'],
   ['Good', 'mood-good'],
 ] as const;
+
+const SPECIALISTS = [
+  { name: 'Dr. Amara', specialty: 'Psychologist', portrait: amaraPortrait },
+  { name: 'Dr. Chidi', specialty: 'Medical GP', portrait: chidiPortrait },
+];
 
 export function HomePage() {
   const [mood, setMood] = useState<(typeof MOODS)[number][0]>('Calm');
@@ -86,69 +93,21 @@ export function HomePage() {
           </div>
 
           <div className="grid-2" style={{ gap: 12, marginBottom: 16 }}>
-            <div className="explore-card" style={{ marginBottom: 0, padding: 12 }}>
-              <span className="eligible-badge" style={{ marginBottom: 8 }}>
-                <Icon name="shield" width={12} height={12} /> Verified
-              </span>
-              {/* Placeholder specialist portrait */}
-              <div
-                style={{
-                  height: 92,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #dfe9df 0%, #e6f2ee 100%)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontWeight: 700,
-                  marginBottom: 10,
-                }}
-              >
-                Dr. Amara
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: 13 }}>Dr. Amara</div>
-                  <div style={{ fontSize: 11, color: '#5b756d' }}>Psychologist</div>
+            {SPECIALISTS.map(({ name, specialty, portrait }) => (
+              <div className="specialist-card" key={name}>
+                <img className="specialist-portrait" src={portrait} alt="" width={324} height={428} />
+                <span className="specialist-badge">Verified</span>
+                <div className="specialist-details">
+                  <div>
+                    <div className="specialist-name">{name}</div>
+                    <div className="specialist-role">{specialty}</div>
+                  </div>
+                  <span className="entry-card-arrow specialist-arrow" aria-hidden="true">
+                    <Icon name="arrow" width={15} height={15} />
+                  </span>
                 </div>
-                <span
-                  className="entry-card-arrow"
-                  style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}
-                >
-                  <Icon name="arrow" width={14} height={14} />
-                </span>
               </div>
-            </div>
-
-            <div className="explore-card" style={{ marginBottom: 0, padding: 12 }}>
-              <span className="eligible-badge" style={{ marginBottom: 8 }}>
-                <Icon name="shield" width={12} height={12} /> Verified
-              </span>
-              {/* Placeholder specialist portrait */}
-              <div
-                style={{
-                  height: 92,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #f5e6dc 0%, #f7f5ef 100%)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontWeight: 700,
-                  marginBottom: 10,
-                }}
-              >
-                Dr. Chidi
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: 13 }}>Dr. Chidi</div>
-                  <div style={{ fontSize: 11, color: '#5b756d' }}>Medical GP</div>
-                </div>
-                <span
-                  className="entry-card-arrow"
-                  style={{ width: 28, height: 28, background: '#153f36', color: '#fff' }}
-                >
-                  <Icon name="arrow" width={14} height={14} />
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="entry-card entry-card--dark" style={{ marginBottom: 0 }}>

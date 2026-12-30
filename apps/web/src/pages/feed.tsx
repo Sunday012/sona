@@ -1,3 +1,6 @@
+import breathingThumbnail from '../assets/explore/box-breathing.png';
+import amaraPortrait from '../assets/explore/dr-amara.png';
+import chidiPortrait from '../assets/explore/dr-chidi.png';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Icon } from '../components/icons';
@@ -106,19 +109,7 @@ export function FeedPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 999,
-                    background: '#e6f2ee',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontWeight: 700,
-                  }}
-                >
-                  AO
-                </div>
+                <img className="feed-avatar" src={amaraPortrait} alt="" width={38} height={38} />
                 <div>
                   <div className="feed-author-name">
                     Dr. Amara Okafor{' '}
@@ -138,8 +129,8 @@ export function FeedPage() {
               Anxiety before an exam isn&apos;t unpreparedness. Try this 60-second reset anytime tonight.
             </p>
 
-            {/* Video Card Placeholder */}
             <div className="video-thumb">
+              <img className="video-thumb-image" src={breathingThumbnail} alt="" width={614} height={392} />
               <div
                 style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontWeight: 700 }}
               >
@@ -189,19 +180,7 @@ export function FeedPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 999,
-                    background: '#f5e6dc',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontWeight: 700,
-                  }}
-                >
-                  CE
-                </div>
+                <img className="feed-avatar" src={chidiPortrait} alt="" width={38} height={38} />
                 <div>
                   <div className="feed-author-name">
                     Dr. Chidi Eze{' '}
